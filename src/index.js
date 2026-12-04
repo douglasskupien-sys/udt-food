@@ -55,14 +55,14 @@ function json(data,status=200){
 
 async function seedDemoCatalog(db){
   await db.prepare("CREATE TABLE IF NOT EXISTS order_contacts (order_id INTEGER PRIMARY KEY REFERENCES orders(id) ON DELETE CASCADE, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
-  await db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (9999,'Cliente de demonstração UDT FOOD','demo.cliente@udtfood.invalid','','DEMO_ONLY_NO_LOGIN','customer','active','[\\\"demo\\\"]')").run();
+  await db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (9999,'Cliente de demonstração UDT FOOD','demo.cliente@udtfood.invalid','','DEMO_ONLY_NO_LOGIN','customer','active',?)").bind(JSON.stringify(["demo"])).run();
 
   const done=await db.prepare("SELECT setting_value FROM settings WHERE setting_key='demo_seed_v1'").first();
   if(done && done.setting_value==="complete") return {seeded:false,already_seeded:true};
 
   const batch=[];
   for(const [id,name,email] of DEMO_USERS){
-    batch.push(db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (?,?,?,'','DEMO_ONLY_NO_LOGIN','merchant','active','[\\\"demo\\\"]')").bind(id,name,email));
+    batch.push(db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (?,?,?,'','DEMO_ONLY_NO_LOGIN','merchant','active',?)").bind(id,name,email,JSON.stringify(["demo"])));
   }
   for(const [id,owner,name,category,address,description,minutes,minCents] of DEMO_STORES){
     batch.push(db.prepare("INSERT OR IGNORE INTO stores (id,owner_id,name,category,phone,address,description,status,is_open,delivery_minutes,minimum_order_cents,accepting_orders) VALUES (?,?,?,?,'',?,?,'approved',1,?,?,1)").bind(id,owner,name,category,address,description,minutes,minCents));
@@ -83,7 +83,7 @@ async function createDemoOrder(db,body){
   const paymentMethod=String(body.paymentMethod||"");
 
   if(name.length<2 || name.length>100) throw new Error("Informe um nome válido.");
-  const digits=phone.replace(/\\D/g,"");
+  const digits=phone.replace(/\D/g,"");
   if(digits.length<10 || digits.length>13) throw new Error("Informe um telefone com DDD.");
   if(address.length<8 || address.length>300) throw new Error("Informe um endereço de entrega válido.");
   if(!["dinheiro_entrega","pix_simulado"].includes(paymentMethod)) throw new Error("Selecione uma forma de pagamento para a simulação.");
