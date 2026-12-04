@@ -281,7 +281,7 @@ async function handleApi(request,env,url) {
     return json({ok:true},200,{"set-cookie":cookieHeader("",0)});
   }
 
-  if(url.pathname.startsWith("/api/")&&mutation){
+  if(url.pathname!=="/api/orders"&&url.pathname.startsWith("/api/")&&mutation){
     if(!session) return json({ok:false,error:"Faça login para continuar."},401);
     if(!safeEqual(request.headers.get("x-csrf-token"),session.csrfToken)) return json({ok:false,error:"Token de segurança inválido. Atualize a página."},403);
   }
@@ -445,6 +445,15 @@ async function handleApi(request,env,url) {
     if(!session||!canAdmin(session.user,"orders")) return json({ok:false,error:"Sem permissão para consultar pedidos."},403);
     const result=await db.prepare("SELECT o.id,o.total_cents,o.status,o.created_at,o.payment_method,oc.customer_name,oc.customer_phone,u.email AS customer_email,GROUP_CONCAT(s.name,', ') AS stores FROM orders o LEFT JOIN order_contacts oc ON oc.order_id=o.id LEFT JOIN users u ON u.id=o.customer_id LEFT JOIN suborders so ON so.order_id=o.id LEFT JOIN stores s ON s.id=so.store_id GROUP BY o.id ORDER BY o.id DESC LIMIT 300").all();
     return json({ok:true,orders:result.results||[]});
+  }
+  if(url.pathname==="/api/admin/orders/status"&&method==="POST"){
+    if(!session||!canAdmin(session.user,"orders")) return json({ok:false,error:"Sem permissão para atualizar pedidos."},403);
+    const body=await parseBody(request),id=Number(body.orderId),status=String(body.status||"");
+    if(!Number.isSafeInteger(id)||id<1||!["received","confirmed","preparing","ready","collecting","out_for_delivery","delivered","cancelled"].includes(status)) return json({ok:false,error:"Status de pedido inválido."},400);
+    const result=await db.prepare("UPDATE orders SET status=? WHERE id=?").bind(status,id).run();
+    if(!result.meta.changes) return json({ok:false,error:"Pedido não encontrado."},404);
+    await audit(db,session.user.id,"admin_order_status","order="+id+";status="+status);
+    return json({ok:true});
   }
   if(url.pathname==="/api/admin/couriers"&&method==="GET"){
     if(!session||!canAdmin(session.user,"couriers")) return json({ok:false,error:"Sem permissão para gerenciar entregadores."},403);
