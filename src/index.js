@@ -62,7 +62,7 @@ async function seedDemoCatalog(db){
 
   const batch=[];
   for(const [id,name,email] of DEMO_USERS){
-    batch.push(db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (?,?,?,'','DEMO_ONLY_NO_LOGIN','merchant','active','[\\\"demo\\\"]')").bind(id,name,email));
+    batch.push(db.prepare("INSERT OR IGNORE INTO users (id,name,email,phone,password_hash,role,status,permissions) VALUES (?,?,?,'','DEMO_ONLY_NO_LOGIN','merchant','active',?)").bind(id,name,email,JSON.stringify(["demo"])));
   }
   for(const [id,owner,name,category,address,description,minutes,minCents] of DEMO_STORES){
     batch.push(db.prepare("INSERT OR IGNORE INTO stores (id,owner_id,name,category,phone,address,description,status,is_open,delivery_minutes,minimum_order_cents,accepting_orders) VALUES (?,?,?,?,'',?,?,'approved',1,?,?,1)").bind(id,owner,name,category,address,description,minutes,minCents));
