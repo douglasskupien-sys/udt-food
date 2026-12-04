@@ -1,8 +1,6 @@
 -- UDT FOOD — esquema inicial para Cloudflare D1.
 -- Derivado das tabelas da versão PHP mais recente enviada pelo usuário.
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
