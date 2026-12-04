@@ -1,5 +1,3 @@
--- UDT FOOD: seis estabelecimentos fictícios, um por categoria.
--- Todos são marcados como demonstração; endereços não representam locais reais.
 INSERT OR IGNORE INTO stores
   (id, owner_id, name, category, phone, address, description, status, is_open, delivery_minutes, minimum_order_cents, accepting_orders)
 VALUES
