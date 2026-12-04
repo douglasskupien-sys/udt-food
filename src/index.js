@@ -1,4 +1,4 @@
-const REQUIRED_TABLES = ["users","stores","products","orders","suborders","order_items","settings","audit_log","coupons","support_tickets","product_options","store_hours","courier_profiles","delivery_assignments"];
+const REQUIRED_TABLES = ["users","stores","products","orders","suborders","order_items","settings","audit_log","coupons","support_tickets","product_options","store_hours","courier_profiles","delivery_assignments","order_contacts"];
 const DEMO_USERS = [
   [9001,"Responsável Loja Lanches Demo","demo.lanches@udtfood.invalid"],
   [9002,"Responsável Loja Pizzaria Demo","demo.pizzaria@udtfood.invalid"],
