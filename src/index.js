@@ -477,7 +477,7 @@ async function handleApi(request,env,url) {
   if(url.pathname==="/api/admin/staff"&&method==="POST"){
     if(!session||session.user.role!=="admin") return json({ok:false,error:"Somente o administrador principal pode criar administradores auxiliares."},403);
     const body=await parseBody(request),name=cleanText(body.name,100),email=String(body.email||"").trim().toLowerCase(),password=String(body.password||"");
-    const allowed=["stores","customers","couriers","orders","finance","marketing","support","logs","settings"];
+    const allowed=["dashboard","stores","customers","couriers","orders","logs"];
     const permissions=[...new Set((Array.isArray(body.permissions)?body.permissions:[]).filter(p=>allowed.includes(p)))];
     if(!name||!validEmail(email)||password.length<12||!permissions.length) return json({ok:false,error:"Informe nome, e-mail, senha de pelo menos 12 caracteres e uma permissão."},400);
     try{await db.prepare("INSERT INTO users(name,email,password_hash,role,status,permissions) VALUES(?,?,?,'staff','active',?)").bind(name,email,await hashPassword(password),JSON.stringify(permissions)).run();}
