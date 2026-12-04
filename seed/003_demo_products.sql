@@ -1,4 +1,3 @@
--- UDT FOOD: produtos e preços fictícios para testar a visualização dos cardápios.
 INSERT OR IGNORE INTO products
   (id, store_id, name, description, price_cents, category, available, notes_allowed, sku)
 VALUES
