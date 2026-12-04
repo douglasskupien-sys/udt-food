@@ -93,82 +93,214 @@ footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-si
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const stores = [
- {id:1,cat:"lanches",name:"Brasa Burger",type:"Hamburgueria artesanal",emoji:"🍔",cover:"cover-orange",tag:"Mais pedido",rating:"4,8",delivery:"25–40 min",minimum:"Pedido mín. R$ 20",desc:"Hambúrgueres na brasa, combinações clássicas e molhos da casa.",products:[["Smash da Casa","Pão, carne, queijo e molho especial","R$ 26,90"],["Bacon Crocante","Burger, bacon, cheddar e cebola","R$ 32,90"],["Batata da Casa","Batata frita com tempero especial","R$ 14,00"]]},
- {id:2,cat:"lanches",name:"Dogão da Vila",type:"Lanches e hot dogs",emoji:"🌭",cover:"cover-yellow",tag:"Clássicos",rating:"4,7",delivery:"20–35 min",minimum:"Pedido mín. R$ 15",desc:"Hot dogs completos, prensados e porções para compartilhar.",products:[["Dogão Completo","Salsicha, purê, milho, batata palha e molho","R$ 18,90"],["Prensado Especial","Presunto, queijo, tomate e orégano","R$ 16,00"],["Combo Família","3 hot dogs e 1 porção de fritas","R$ 49,90"]]},
- {id:3,cat:"pizzarias",name:"Pizza da Praça",type:"Pizzaria",emoji:"🍕",cover:"cover-red",tag:"Forno a lenha",rating:"4,9",delivery:"30–45 min",minimum:"Pedido mín. R$ 29",desc:"Pizzas artesanais, massa de fermentação lenta e ingredientes selecionados.",products:[["Margherita","Muçarela, tomate, manjericão e molho","R$ 39,90"],["Calabresa Especial","Calabresa, cebola e muçarela","R$ 44,90"],["Quatro Queijos","Muçarela, provolone, parmesão e gorgonzola","R$ 49,90"]]},
- {id:4,cat:"pizzarias",name:"Forno & Lenha",type:"Pizzaria e calzones",emoji:"🪵",cover:"cover-orange",tag:"Massa artesanal",rating:"4,8",delivery:"35–50 min",minimum:"Pedido mín. R$ 35",desc:"Receitas tradicionais e sabores especiais para dividir.",products:[["Frango Cremoso","Frango, requeijão e milho","R$ 46,90"],["Portuguesa","Presunto, ovo, cebola, ervilha e muçarela","R$ 47,90"],["Calzone da Casa","Recheio de queijo e presunto","R$ 34,90"]]},
- {id:5,cat:"japonesa",name:"Temaki House",type:"Comida japonesa",emoji:"🍣",cover:"cover-pink",tag:"Combos especiais",rating:"4,9",delivery:"40–55 min",minimum:"Pedido mín. R$ 34",desc:"Sushis preparados na hora, temakis e combinados para compartilhar.",products:[["Temaki Salmão","Salmão, arroz e cream cheese","R$ 29,90"],["Combo 20 peças","Seleção de uramakis e hossomakis","R$ 54,90"],["Hot Roll","Sushi empanado com molho da casa","R$ 32,00"]]},
- {id:6,cat:"japonesa",name:"Sushi do Bairro",type:"Sushi e yakisoba",emoji:"🍱",cover:"cover-purple",tag:"Oriental",rating:"4,7",delivery:"35–50 min",minimum:"Pedido mín. R$ 30",desc:"Combinados, pratos quentes e opções para quem está conhecendo a culinária japonesa.",products:[["Yakisoba","Legumes, macarrão e molho oriental","R$ 36,90"],["Combinado  salmão","Seleção de 15 peças","R$ 49,90"],["Hot Philadelphia","Salmão, cream cheese e cebolinha","R$ 31,90"]]},
- {id:7,cat:"saudavel",name:"Verde Leve",type:"Comida saudável",emoji:"🥗",cover:"cover-green",tag:"Leve e fresco",rating:"4,8",delivery:"25–40 min",minimum:"Pedido mín. R$ 22",desc:"Saladas, bowls e refeições equilibradas preparadas diariamente.",products:[["Bowl Mediterrâneo","Grãos, folhas, tomate e frango","R$ 29,90"],["Salada da Horta","Mix de folhas, legumes e molho cítrico","R$ 24,90"],["Suco Natural","Suco de fruta da estação","R$ 9,90"]]},
- {id:8,cat:"saudavel",name:"Bowl Fit",type:"Marmitas e bowls",emoji:"🥑",cover:"cover-yellow",tag:"Equilibrado",rating:"4,8",delivery:"30–45 min",minimum:"Pedido mín. R$ 25",desc:"Marmitas, proteínas e acompanhamentos para sua rotina.",products:[["Frango Fit","Frango grelhado, arroz integral e legumes","R$ 27,90"],["Bowl Proteico","Frango, quinoa, folhas e abacate","R$ 32,90"],["Marmita Veggie","Legumes, grãos e molho de ervas","R$ 25,90"]]},
- {id:9,cat:"mercados",name:"Mercado Bom Preço",type:"Mercado e mercearia",emoji:"🛒",cover:"cover-blue",tag:"Dia a dia",rating:"4,7",delivery:"20–35 min",minimum:"Pedido mín. R$ 25",desc:"Itens essenciais, bebidas, mercearia e produtos para sua casa.",products:[["Kit Café da Manhã","Café, leite, pão e manteiga","R$ 29,90"],["Hortifruti básico","Seleção demonstrativa de frutas e legumes","R$ 24,90"],["Água mineral 1,5 L","Unidade","R$ 4,50"]]},
- {id:10,cat:"mercados",name:"Hortifruti Local",type:"Frutas, verduras e legumes",emoji:"🥬",cover:"cover-green",tag:"Fresquinho",rating:"4,9",delivery:"25–40 min",minimum:"Pedido mín. R$ 20",desc:"Frutas, verduras e legumes para abastecer a semana.",products:[["Cesta de frutas","Seleção de frutas da estação","R$ 32,90"],["Folhas frescas","Alface, rúcula e cheiro-verde","R$ 12,90"],["Tomate 1 kg","Produto vendido por quilo","R$ 8,90"]]},
- {id:11,cat:"doces",name:"Doce Encanto",type:"Confeitaria e sobremesas",emoji:"🧁",cover:"cover-pink",tag:"Feito com carinho",rating:"4,9",delivery:"25–40 min",minimum:"Pedido mín. R$ 18",desc:"Bolos, doces, tortas e sobremesas para adoçar o seu dia.",products:[["Brownie","Brownie de chocolate","R$ 12,00"],["Fatia de bolo","Sabor do dia","R$ 14,90"],["Caixa de brigadeiros","6 unidades sortidas","R$ 24,90"]]},
- {id:12,cat:"doces",name:"Gelato da Praça",type:"Sorvetes e cafés",emoji:"🍨",cover:"cover-purple",tag:"Pausa gostosa",rating:"4,8",delivery:"20–35 min",minimum:"Pedido mín. R$ 16",desc:"Gelatos, milk-shakes e cafés para qualquer hora.",products:[["Gelato 2 sabores","Escolha dois sabores","R$ 16,90"],["Milk-shake","Chocolate ou morango","R$ 19,90"],["Café gelado","Café, leite e gelo","R$ 12,00"]]}
-];
-const categoryNames={all:"Todas as categorias",lanches:"Lanches",pizzarias:"Pizzarias",japonesa:"Comida japonesa",saudavel:"Comida saudável",mercados:"Mercados",doces:"Doces"};
-let activeCategory="all";
-const grid=document.getElementById("storeGrid");
-const title=document.getElementById("listingTitle");
-const subtitle=document.getElementById("listingSubtitle");
-const count=document.getElementById("resultCount");
-const searchInput=document.getElementById("searchInput");
-const dialog=document.getElementById("storeDialog");
-const dialogTitle=document.getElementById("dialogTitle");
-const dialogBody=document.getElementById("dialogBody");
-const toast=document.getElementById("toast");
+const categoryNames = {
+  all: "Todas as categorias",
+  lanches: "Lanches",
+  pizzarias: "Pizzarias",
+  japonesa: "Comida japonesa",
+  saudavel: "Comida saudável",
+  mercados: "Mercados",
+  doces: "Doces"
+};
+const categoryVisuals = {
+  lanches: { emoji: "🍔", cover: "cover-orange" },
+  pizzarias: { emoji: "🍕", cover: "cover-red" },
+  japonesa: { emoji: "🍣", cover: "cover-pink" },
+  saudavel: { emoji: "🥗", cover: "cover-green" },
+  mercados: { emoji: "🛒", cover: "cover-blue" },
+  doces: { emoji: "🍰", cover: "cover-purple" }
+};
+
+let activeCategory = "all";
+let stores = [];
+let productsByStore = new Map();
 let toastTimer;
-function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
-function renderStores(){
- const term=searchInput.value.trim().toLocaleLowerCase("pt-BR");
- const visible=stores.filter(s=>{
-  const categoryMatch=activeCategory==="all"||s.cat===activeCategory;
-  const searchable=[s.name,s.type,s.desc,...s.products.flat()].join(" ").toLocaleLowerCase("pt-BR");
-  return categoryMatch&&(!term||searchable.includes(term));
- });
- title.textContent=activeCategory==="all"?"Estabelecimentos em destaque":categoryNames[activeCategory];
- subtitle.textContent=term?"Resultados para “"+searchInput.value.trim()+"”":activeCategory==="all"?"Explore opções de todas as categorias":"Estabelecimentos demonstrativos desta categoria";
- count.textContent=visible.length+" "+(visible.length===1?"opção":"opções")+" demonstrativas";
- grid.innerHTML="";
- if(!visible.length){grid.innerHTML='<div class="empty"><strong>Nenhum estabelecimento encontrado</strong>Experimente outra busca ou escolha uma categoria diferente.</div>';return;}
- visible.forEach(s=>{
-  const card=document.createElement("article");card.className="store";
-  card.innerHTML='<div class="store-cover '+s.cover+'"><span class="store-badge">'+s.tag+'</span><span class="food-emoji" aria-hidden="true">'+s.emoji+'</span></div>'+
-  '<div class="store-info"><div class="store-title-line"><h3>'+s.name+'</h3><span class="rating">★ '+s.rating+'</span></div>'+
-  '<p class="store-desc">'+s.type+' · '+s.desc+'</p><div class="store-meta"><span class="delivery">● '+s.delivery+'</span><span>'+s.minimum+'</span></div>'+
-  '<button class="card-action" type="button" data-store="'+s.id+'">Ver cardápio e produtos</button></div>';
-  grid.appendChild(card);
- });
+
+const grid = document.getElementById("storeGrid");
+const title = document.getElementById("listingTitle");
+const subtitle = document.getElementById("listingSubtitle");
+const count = document.getElementById("resultCount");
+const searchInput = document.getElementById("searchInput");
+const dialog = document.getElementById("storeDialog");
+const dialogTitle = document.getElementById("dialogTitle");
+const dialogBody = document.getElementById("dialogBody");
+const toast = document.getElementById("toast");
+const statusLine = document.querySelector(".statusline");
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
 }
-function setCategory(category){
- activeCategory=category;
- document.querySelectorAll(".category").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===category));
- renderStores();
- document.getElementById("lojas").scrollIntoView({behavior:"smooth",block:"start"});
+function money(cents) {
+  return (Number(cents || 0) / 100).toLocaleString("pt-BR", {
+    style: "currency", currency: "BRL"
+  });
 }
-document.getElementById("categoryButtons").addEventListener("click",event=>{
- const button=event.target.closest("button[data-category]");
- if(button)setCategory(button.dataset.category);
+function timeLabel(minutes) {
+  const max = Math.max(15, Number(minutes || 35));
+  const min = Math.max(10, max - 10);
+  return min + "–" + max + " min";
+}
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+function renderStores() {
+  const term = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+  const visible = stores.filter((store) => {
+    const categoryMatch = activeCategory === "all" || store.category === activeCategory;
+    const productNames = (productsByStore.get(store.id) || [])
+      .map((product) => product.name + " " + product.description).join(" ");
+    const searchable = [
+      store.name, store.category, store.description, productNames
+    ].join(" ").toLocaleLowerCase("pt-BR");
+    return categoryMatch && (!term || searchable.includes(term));
+  });
+
+  title.textContent = activeCategory === "all"
+    ? "Estabelecimentos em destaque"
+    : categoryNames[activeCategory] || "Estabelecimentos";
+  subtitle.textContent = term
+    ? "Resultados para “" + searchInput.value.trim() + "”"
+    : activeCategory === "all"
+      ? "Lojas de demonstração carregadas do banco de dados"
+      : "Estabelecimentos demonstrativos desta categoria";
+  count.textContent = visible.length + " " + (visible.length === 1 ? "loja" : "lojas");
+
+  grid.innerHTML = "";
+  if (!visible.length) {
+    grid.innerHTML = '<div class="empty"><strong>Nenhuma loja encontrada</strong>Confira se os dados de demonstração foram cadastrados no banco ou escolha outra categoria.</div>';
+    return;
+  }
+
+  visible.forEach((store) => {
+    const visual = categoryVisuals[store.category] || { emoji: "🍽️", cover: "cover-orange" };
+    const productCount = (productsByStore.get(store.id) || []).length;
+    const card = document.createElement("article");
+    card.className = "store";
+    card.innerHTML =
+      '<div class="store-cover ' + visual.cover + '">' +
+        '<span class="store-badge">LOJA DE TESTE</span>' +
+        '<span class="food-emoji" aria-hidden="true">' + visual.emoji + '</span>' +
+      '</div>' +
+      '<div class="store-info">' +
+        '<div class="store-title-line"><h3>' + escapeHtml(store.name) + '</h3><span class="rating">DEMO</span></div>' +
+        '<p class="store-desc">' + escapeHtml(store.description || categoryNames[store.category] || "Estabelecimento") + '</p>' +
+        '<div class="store-meta"><span class="delivery">● ' + timeLabel(store.delivery_minutes) + '</span>' +
+        '<span>Mín. ' + money(store.minimum_order_cents) + '</span></div>' +
+        '<button class="card-action" type="button" data-store="' + Number(store.id) + '">Ver cardápio · ' + productCount + ' produtos</button>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+function setCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".category").forEach((button) => {
+    button.classList.toggle("active", button.dataset.category === category);
+  });
+  renderStores();
+  document.getElementById("lojas").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function openStoreMenu(storeId) {
+  const store = stores.find((item) => Number(item.id) === Number(storeId));
+  if (!store) return;
+
+  dialogTitle.textContent = store.name + " · Cardápio";
+  dialogBody.innerHTML = '<p class="menu-intro">Carregando produtos do banco de dados...</p>';
+  dialog.showModal();
+
+  try {
+    let products = productsByStore.get(store.id);
+    if (!products) {
+      const response = await fetch("/api/stores/" + encodeURIComponent(store.id) + "/products");
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || "Falha ao carregar produtos.");
+      products = data.products || [];
+      productsByStore.set(store.id, products);
+    }
+
+    const visual = categoryVisuals[store.category] || { emoji: "🍽️" };
+    const menu = products.length
+      ? '<div class="menu-grid">' + products.map((product) => {
+          const current = product.promo_cents && product.promo_cents < product.price_cents
+            ? product.promo_cents : product.price_cents;
+          return '<div class="menu-item"><div><strong>' + escapeHtml(product.name) +
+            '</strong><small>' + escapeHtml(product.description || "Produto demonstrativo") +
+            '</small></div><span class="menu-price">' + money(current) + '</span></div>';
+        }).join("") + '</div>'
+      : '<div class="empty"><strong>Cardápio ainda sem produtos</strong>Os produtos desta loja poderão ser cadastrados no painel do comerciante.</div>';
+
+    dialogTitle.textContent = visual.emoji + " " + store.name + " · Cardápio";
+    dialogBody.innerHTML =
+      '<p class="menu-intro">' + escapeHtml(store.description || "") +
+      ' <strong>' + timeLabel(store.delivery_minutes) + '</strong> · Pedido mínimo ' +
+      money(store.minimum_order_cents) + '.</p>' +
+      menu +
+      '<p class="menu-intro" style="margin-top:18px">Produtos fictícios para teste. Carrinho, checkout e pagamento ainda não estão habilitados.</p>';
+  } catch (error) {
+    dialogBody.innerHTML = '<div class="empty"><strong>Não foi possível carregar o cardápio</strong>' +
+      escapeHtml(error.message) + '</div>';
+  }
+}
+async function loadCatalog() {
+  statusLine.innerHTML = '<span class="dot"></span> Conectando ao catálogo de demonstração no D1...';
+  grid.innerHTML = '<div class="empty"><strong>Carregando lojas de teste</strong>Buscando estabelecimentos no banco de dados.</div>';
+
+  try {
+    const response = await fetch("/api/stores");
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível carregar as lojas.");
+
+    stores = data.stores || [];
+    await Promise.all(stores.map(async (store) => {
+      try {
+        const result = await fetch("/api/stores/" + encodeURIComponent(store.id) + "/products");
+        const payload = await result.json();
+        productsByStore.set(store.id, result.ok && payload.ok ? (payload.products || []) : []);
+      } catch {
+        productsByStore.set(store.id, []);
+      }
+    }));
+
+    statusLine.innerHTML = '<span class="dot"></span> Catálogo conectado ao banco D1 <span>·</span> lojas e produtos fictícios para teste';
+    renderStores();
+  } catch (error) {
+    statusLine.innerHTML = '<span style="color:#c2410c">●</span> Não foi possível conectar ao catálogo';
+    grid.innerHTML = '<div class="empty"><strong>Falha ao carregar o catálogo</strong>' +
+      escapeHtml(error.message) + ' — confirme se as lojas de teste já foram inseridas no D1.</div>';
+    count.textContent = "0 lojas";
+  }
+}
+
+document.getElementById("categoryButtons").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-category]");
+  if (button) setCategory(button.dataset.category);
 });
-grid.addEventListener("click",event=>{
- const button=event.target.closest("button[data-store]");
- if(!button)return;
- const store=stores.find(s=>s.id===Number(button.dataset.store));
- if(!store)return;
- dialogTitle.textContent=store.name+" · Cardápio";
- dialogBody.innerHTML='<p class="menu-intro">'+store.desc+' <strong>'+store.delivery+'</strong> · '+store.minimum+'.</p><div class="menu-grid">'+
- store.products.map((p,i)=>'<div class="menu-item"><div><strong>'+p[0]+'</strong><small>'+p[1]+'</small></div><span class="menu-price">'+p[2]+'</span></div>').join("")+
- '</div><p class="menu-intro" style="margin-top:18px">Prévia ilustrativa. A compra e o pagamento ainda não estão habilitados.</p>';
- dialog.showModal();
+grid.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-store]");
+  if (button) openStoreMenu(Number(button.dataset.store));
 });
-document.getElementById("closeDialog").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
-searchInput.addEventListener("input",renderStores);
-document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();renderStores();document.getElementById("lojas").scrollIntoView({behavior:"smooth"});});
-document.getElementById("loginPreview").addEventListener("click",event=>{event.preventDefault();showToast("A área de acesso será ativada na próxima etapa do projeto.");});
-document.getElementById("partnerPreview").addEventListener("click",()=>showToast("O cadastro de estabelecimentos será habilitado na próxima etapa."));
-renderStores();
+document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+searchInput.addEventListener("input", renderStores);
+document.getElementById("searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderStores();
+  document.getElementById("lojas").scrollIntoView({ behavior: "smooth" });
+});
+document.getElementById("loginPreview").addEventListener("click", (event) => {
+  event.preventDefault();
+  showToast("A área de acesso será ativada na próxima etapa do projeto.");
+});
+document.getElementById("partnerPreview").addEventListener("click", () => {
+  showToast("O cadastro de estabelecimentos será habilitado na próxima etapa.");
+});
+loadCatalog();
 </script>
 </body>
 </html>
