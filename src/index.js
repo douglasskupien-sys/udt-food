@@ -144,7 +144,7 @@ export default {
       }
     }
 
-    const productsMatch=url.pathname.match(/^\\/api\\/stores\\/(\\d+)\\/products$/);
+    const productsMatch=url.pathname.match(/^\/api\/stores\/(\d+)\/products$/);
     if(productsMatch){
       const storeId=Number(productsMatch[1]);
       try{
