@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>UDT FOOD | A cidade pede. A UDT entrega.</title>
+<style>
+:root{--orange:#f97316;--orange-dark:#c2410c;--ink:#171717;--muted:#737373;--line:#eee7e1;--bg:#fffaf6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{text-decoration:none;color:inherit}.top{height:70px;background:#171717;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:2}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1px}.brand b{color:#fb923c}.nav{display:flex;gap:22px;align-items:center}.nav a{color:#eee;font-size:14px}.nav .login{border:1px solid #555;border-radius:10px;padding:9px 14px}
+main{max-width:1120px;margin:auto;padding:28px 20px 54px}.hero{border-radius:24px;background:linear-gradient(115deg,#f97316,#c2410c);color:#fff;padding:42px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;min-height:270px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:340px;height:340px;border:42px solid #ffffff20;border-radius:50%;right:5%;top:-120px}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffedd5;font-weight:800}.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero p{font-size:17px;color:#fff3e8;max-width:490px;line-height:1.5}.food-icon{font-size:118px;text-align:center;z-index:1;filter:drop-shadow(0 15px 12px #7c2d1266)}
+.search{display:flex;max-width:590px;background:#fff;padding:7px;border-radius:13px;margin-top:22px;gap:8px}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:#222}.search button,.cta{background:#171717;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer}
+.location{margin:21px 0 27px;color:#666;font-size:13px}.dot{display:inline-block;width:8px;height:8px;background:#16a34a;border-radius:50%;margin-right:7px}
+.heading{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}.heading h2{font-size:24px;margin:0;letter-spacing:-.6px}.heading p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 8px;text-align:center;font-weight:700;font-size:13px}.cat span{display:block;font-size:28px;margin-bottom:7px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.store{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.cover{height:125px;display:grid;place-items:center;font-size:57px;background:linear-gradient(135deg,#fed7aa,#fb923c)}.cover.green{background:linear-gradient(135deg,#bbf7d0,#4ade80)}.cover.pink{background:linear-gradient(135deg,#fecaca,#fb7185)}.cover.purple{background:linear-gradient(135deg,#ddd6fe,#8b5cf6)}.details{padding:14px}.details h3{font-size:17px;margin:0}.meta{font-size:12px;color:#777;margin:7px 0 12px}.foot{display:flex;justify-content:space-between;border-top:1px solid #f1ece7;padding-top:10px;font-size:12px;color:#666}.open{color:#16834a;font-weight:750}
+.partner{margin-top:30px;background:#211a16;color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.partner h3{margin:0 0 5px;font-size:21px}.partner p{margin:0;color:#d6c9c1;font-size:13px}.partner .cta{background:#f97316}
+.notice{margin-top:17px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;font-size:11px;display:inline-block}
+footer{background:#171717;color:#aaa;text-align:center;padding:27px 15px;font-size:12px}footer b{color:#fb923c}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px}.food-icon{display:none}.categories{grid-template-columns:repeat(3,1fr)}.stores{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}.nav a:not(.login){display:none}}
+@media(max-width:520px){.top{height:62px;padding:0 15px}main{padding:17px 13px 40px}.hero{padding:24px 19px}.hero h1{font-size:39px}.hero p{font-size:15px}.categories{gap:7px}.cat{padding:13px 4px}.stores{grid-template-columns:1fr}.heading h2{font-size:21px}.partner{align-items:flex-start;flex-direction:column}.partner .cta{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span>UDT</span> <b>FOOD</b></a>
+  <nav class="nav"><a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a><a class="login" href="#entrar">Entrar</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker">Delivery da sua cidade</div>
+      <h1>A cidade pede.<br>A UDT entrega.</h1>
+      <p>Seus sabores favoritos e comércios locais em um só lugar. Peça com praticidade e receba onde estiver.</p>
+      <form class="search" onsubmit="event.preventDefault();document.querySelector('#lojas').scrollIntoView({behavior:'smooth'})">
+        <input aria-label="Buscar estabelecimento" placeholder="O que você está procurando?">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    <div class="food-icon" aria-hidden="true">🍔</div>
+  </section>
+  <div class="location"><span class="dot"></span> Ambiente de demonstração · localização ilustrativa</div>
+  <section id="categorias">
+    <div class="heading"><div><h2>Explore por categoria</h2><p>Encontre o que combina com seu momento</p></div></div>
+    <div class="categories">
+      <a class="cat" href="#lojas"><span>🍔</span>Lanches</a>
+      <a class="cat" href="#lojas"><span>🍕</span>Pizzarias</a>
+      <a class="cat" href="#lojas"><span>🍣</span>Japonesa</a>
+      <a class="cat" href="#lojas"><span>🥗</span>Saudável</a>
+      <a class="cat" href="#lojas"><span>🛒</span>Mercados</a>
+      <a class="cat" href="#lojas"><span>🍰</span>Doces</a>
+    </div>
+  </section>
+  <section id="lojas">
+    <div class="heading"><div><h2>Estabelecimentos em destaque</h2><p>Uma prévia de como as lojas poderão aparecer</p></div></div>
+    <div class="stores">
+      <article class="store"><div class="cover">🍕</div><div class="details"><h3>Pizza da Praça</h3><div class="meta">Pizzaria · A partir de R$ 29,90</div><div class="foot"><span class="open">● Exemplo de loja</span><span>30–45 min</span></div></div></article>
+      <article class="store"><div class="cover green">🍔</div><div class="details"><h3>Brasa Burger</h3><div class="meta">Hamburgueria · A partir de R$ 22,00</div><div class="foot"><span class="open">● Exemplo de loja</span><span>25–40 min</span></div></div></article>
+      <article class="store"><div class="cover pink">🍣</div><div class="details"><h3>Temaki House</h3><div class="meta">Comida japonesa · A partir de R$ 34,90</div><div class="foot"><span class="open">● Exemplo de loja</span><span>40–55 min</span></div></div></article>
+    </div>
+  </section>
+  <section class="partner" id="parceiro"><div><h3>Tem um negócio na cidade?</h3><p>Faça parte da UDT FOOD e leve seus produtos a novos clientes.</p></div><a class="cta" href="mailto:parcerias@udtfood.com.br">Quero ser parceiro</a></section>
+  <div class="notice">Prévia visual de demonstração. Lojas, produtos, prazos e valores são fictícios.</div>
+</main>
+<footer>© 2026 <b>UDT FOOD</b> · A cidade pede. A UDT entrega.</footer>
+</body>
+</html>
