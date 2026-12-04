@@ -25,6 +25,10 @@ main{max-width:1160px;margin:auto;padding:26px 22px 58px}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed #e8d8ca;border-radius:16px;padding:34px;text-align:center;color:#81756c}.empty strong{display:block;color:#372d26;margin-bottom:5px}
 .partner{margin-top:34px;background:#221a15;color:#fff;border-radius:20px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.partner h3{margin:0 0 6px;font-size:22px}.partner p{margin:0;color:#d6c9c1;font-size:13px}.partner .primary{background:#f97316}.fineprint{margin-top:17px;color:#9a4a16;background:#fff5eb;border:1px solid #fed7aa;border-radius:10px;padding:11px 13px;font-size:11px;display:inline-flex;gap:8px;align-items:center}
 footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-size:12px}footer b{color:#fb923c}
+.cart-open{border:1px solid #6a5547;background:#2a211b;color:#fff;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.cart-open b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#f97316;color:white;margin-left:4px;padding:0 5px}
+.cart-lines{display:grid;gap:9px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px}.cart-line strong{font-size:13px;display:block}.cart-line small{display:block;color:#857970;font-size:11px;margin-top:3px}.cart-line-total{font-weight:850;font-size:13px;white-space:nowrap}.qty-control{display:flex;align-items:center;gap:8px;margin-top:8px}.qty-control button{border:1px solid #ead9ca;background:#fff7f0;border-radius:7px;width:27px;height:27px;font-weight:850;cursor:pointer;color:#8e3c10}.qty-control span{font-size:12px;font-weight:800;min-width:12px;text-align:center}.cart-summary{border-top:1px solid var(--line);margin-top:16px;padding-top:13px;display:grid;gap:8px}.summary-line{display:flex;justify-content:space-between;font-size:13px;color:#6f635b}.summary-line.total{font-size:17px;font-weight:900;color:#211a16;padding-top:8px;border-top:1px solid var(--line)}.checkout-form{margin-top:20px;border-top:1px solid var(--line);padding-top:17px;display:grid;gap:11px}.checkout-form h3{margin:0 0 2px;font-size:17px}.checkout-form label{display:grid;gap:5px;font-size:12px;font-weight:750;color:#53463e}.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;border:1px solid #e8ddd4;border-radius:9px;padding:11px;background:white;color:#211a16;font:inherit;font-size:13px;outline:none}.checkout-form textarea{min-height:65px;resize:vertical}.checkout-form input:focus,.checkout-form textarea:focus,.checkout-form select:focus{border-color:#fb923c;box-shadow:0 0 0 3px #fb923c22}.checkout-form button{width:100%;background:#f97316;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:900;cursor:pointer}.checkout-form button:disabled{opacity:.55;cursor:wait}.demo-warning{font-size:11px;color:#9a4a16;background:#fff5eb;border-radius:8px;padding:10px;line-height:1.45}.success-order{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:18px;color:#14532d}.success-order h3{margin:0 0 8px;font-size:19px}.success-order p{font-size:13px;line-height:1.5}.success-order .primary{background:#166534;margin-top:8px}
+.menu-add{border:0;background:#fff0e3;color:#a34510;border-radius:8px;padding:8px 10px;font-weight:900;cursor:pointer;white-space:nowrap}.menu-add:hover{background:#fed7aa}.menu-item{align-items:center}.menu-product-main{flex:1;min-width:0}.menu-price-row{display:flex;align-items:center;gap:9px}
+@media(max-width:600px){.cart-open{padding:8px 9px;font-size:11px}.cart-line{grid-template-columns:1fr auto}.checkout-form{gap:9px}}
 .dialog{width:min(680px,calc(100% - 28px));max-height:min(85vh,800px);border:0;border-radius:20px;padding:0;box-shadow:0 24px 80px #0005;color:var(--ink)}.dialog::backdrop{background:#160f0bd1;backdrop-filter:blur(3px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;border-bottom:1px solid var(--line)}.dialog-top h2{font-size:20px;margin:0}.close{border:0;background:#f5eee8;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.dialog-body{padding:20px 22px;overflow:auto}.menu-intro{color:#7c7067;font-size:13px;margin:0 0 17px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.menu-item{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.menu-item strong{font-size:13px;display:block}.menu-item small{display:block;color:#8a7e74;font-size:11px;margin-top:4px}.menu-price{font-weight:850;font-size:13px;white-space:nowrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#211a16;color:white;border-radius:12px;padding:12px 17px;font-size:13px;box-shadow:0 10px 35px #0003;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.stores{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:34px}.hero-art{font-size:105px}.nav{gap:13px}}
 @media(max-width:600px){.top{height:62px;padding:0 15px}.nav{gap:8px}.nav a:not(.nav-login){display:none}.nav .nav-login{padding:8px 11px;font-size:12px}main{padding:16px 13px 40px}.hero{grid-template-columns:1fr;padding:27px 21px;min-height:0}.hero h1{font-size:42px}.hero p{font-size:14px}.hero-art{display:none}.search{margin-top:19px}.search button{padding:10px 12px}.section-head h2,.listing-head h2{font-size:21px}.categories{gap:8px}.category{padding:13px 5px 11px}.category.active{padding:12px 4px 10px}.category .emoji{font-size:27px}.category strong{font-size:12px}.category small{font-size:9px}.stores{grid-template-columns:1fr}.store-cover{height:135px}.partner{align-items:flex-start;flex-direction:column;padding:23px}.partner .primary{width:100%}.menu-grid{grid-template-columns:1fr}.dialog-body{padding:16px}.dialog-top{padding:15px 16px}}
@@ -35,6 +39,7 @@ footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-si
   <a class="brand" href="#" aria-label="UDT FOOD início">UDT <b>FOOD</b></a>
   <nav class="nav" aria-label="Navegação principal">
     <a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a>
+    <button class="cart-open" type="button" id="openCart">🛒 Carrinho <b id="cartCount">0</b></button>
     <a class="nav-login" href="#entrar" id="loginPreview">Entrar</a>
   </nav>
 </header>
@@ -90,6 +95,10 @@ footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-si
   <div class="dialog-top"><h2 id="dialogTitle">Cardápio</h2><button class="close" id="closeDialog" aria-label="Fechar">×</button></div>
   <div class="dialog-body" id="dialogBody"></div>
 </dialog>
+<dialog class="dialog" id="cartDialog" aria-labelledby="cartDialogTitle">
+  <div class="dialog-top"><h2 id="cartDialogTitle">🛒 Seu carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+  <div class="dialog-body" id="cartBody"></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -111,9 +120,11 @@ const categoryVisuals = {
   doces: { emoji: "🍰", cover: "cover-purple" }
 };
 
+const DELIVERY_FEE_CENTS = 600;
 let activeCategory = "all";
 let stores = [];
 let productsByStore = new Map();
+let cart = new Map();
 let toastTimer;
 
 const grid = document.getElementById("storeGrid");
@@ -124,6 +135,9 @@ const searchInput = document.getElementById("searchInput");
 const dialog = document.getElementById("storeDialog");
 const dialogTitle = document.getElementById("dialogTitle");
 const dialogBody = document.getElementById("dialogBody");
+const cartDialog = document.getElementById("cartDialog");
+const cartBody = document.getElementById("cartBody");
+const cartCount = document.getElementById("cartCount");
 const toast = document.getElementById("toast");
 const statusLine = document.querySelector(".statusline");
 
@@ -154,9 +168,8 @@ function renderStores() {
     const categoryMatch = activeCategory === "all" || store.category === activeCategory;
     const productNames = (productsByStore.get(store.id) || [])
       .map((product) => product.name + " " + product.description).join(" ");
-    const searchable = [
-      store.name, store.category, store.description, productNames
-    ].join(" ").toLocaleLowerCase("pt-BR");
+    const searchable = [store.name, store.category, store.description, productNames]
+      .join(" ").toLocaleLowerCase("pt-BR");
     return categoryMatch && (!term || searchable.includes(term));
   });
 
@@ -172,10 +185,9 @@ function renderStores() {
 
   grid.innerHTML = "";
   if (!visible.length) {
-    grid.innerHTML = '<div class="empty"><strong>Nenhuma loja encontrada</strong>Confira se os dados de demonstração foram cadastrados no banco ou escolha outra categoria.</div>';
+    grid.innerHTML = '<div class="empty"><strong>Nenhuma loja encontrada</strong>Confira se os dados estão cadastrados ou escolha outra categoria.</div>';
     return;
   }
-
   visible.forEach((store) => {
     const visual = categoryVisuals[store.category] || { emoji: "🍽️", cover: "cover-orange" };
     const productCount = (productsByStore.get(store.id) || []).length;
@@ -204,14 +216,86 @@ function setCategory(category) {
   renderStores();
   document.getElementById("lojas").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function productPrice(product) {
+  return Number(product.promo_cents && product.promo_cents < product.price_cents
+    ? product.promo_cents : product.price_cents);
+}
+function cartSubtotal() {
+  return [...cart.values()].reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
+}
+function updateCartCount() {
+  const quantity = [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+  cartCount.textContent = String(quantity);
+  cartCount.parentElement.setAttribute("aria-label", "Carrinho com " + quantity + " itens");
+}
+function addToCart(store, product) {
+  if (cart.size) {
+    const currentStoreId = [...cart.values()][0].storeId;
+    if (currentStoreId !== Number(store.id)) {
+      const accepted = window.confirm("Seu carrinho contém produtos de outro estabelecimento. Para pedir nesta loja, vamos limpar o carrinho atual. Continuar?");
+      if (!accepted) return;
+      cart.clear();
+    }
+  }
+  const id = Number(product.id);
+  const existing = cart.get(id);
+  cart.set(id, {
+    productId: id,
+    storeId: Number(store.id),
+    name: product.name,
+    description: product.description || "",
+    priceCents: productPrice(product),
+    quantity: existing ? existing.quantity + 1 : 1
+  });
+  updateCartCount();
+  showToast(product.name + " adicionado ao carrinho.");
+}
+function renderCartDialog() {
+  if (!cart.size) {
+    cartBody.innerHTML = '<div class="empty"><strong>Seu carrinho está vazio</strong>Abra uma loja e adicione os produtos que deseja pedir.</div><button type="button" class="primary" id="continueShopping">Continuar comprando</button>';
+    return;
+  }
+  const first = [...cart.values()][0];
+  const store = stores.find((item) => Number(item.id) === first.storeId);
+  const items = [...cart.values()];
+  const subtotal = cartSubtotal();
+  const minimum = Number(store?.minimum_order_cents || 0);
+  const total = subtotal + DELIVERY_FEE_CENTS;
+  const itemHtml = items.map((item) =>
+    '<div class="cart-line">' +
+      '<div><strong>' + escapeHtml(item.name) + '</strong><small>' + money(item.priceCents) + ' cada</small>' +
+      '<div class="qty-control"><button type="button" data-cart-action="minus" data-product="' + item.productId + '" aria-label="Diminuir">−</button><span>' + item.quantity + '</span><button type="button" data-cart-action="plus" data-product="' + item.productId + '" aria-label="Aumentar">+</button><button type="button" data-cart-action="remove" data-product="' + item.productId + '" aria-label="Remover item">Remover</button></div></div>' +
+      '<span class="cart-line-total">' + money(item.priceCents * item.quantity) + '</span>' +
+    '</div>'
+  ).join("");
+  const belowMinimum = subtotal < minimum;
+
+  cartBody.innerHTML =
+    '<p class="menu-intro">Pedido para <strong>' + escapeHtml(store?.name || "Estabelecimento") + '</strong>. Por enquanto, cada pedido de demonstração é feito em uma loja por vez.</p>' +
+    '<div class="cart-lines">' + itemHtml + '</div>' +
+    '<div class="cart-summary">' +
+      '<div class="summary-line"><span>Subtotal</span><strong>' + money(subtotal) + '</strong></div>' +
+      '<div class="summary-line"><span>Entrega (simulação)</span><strong>' + money(DELIVERY_FEE_CENTS) + '</strong></div>' +
+      '<div class="summary-line total"><span>Total</span><strong>' + money(total) + '</strong></div>' +
+    '</div>' +
+    (belowMinimum ? '<p class="demo-warning">Pedido mínimo desta loja: ' + money(minimum) + '. Adicione mais ' + money(minimum - subtotal) + ' para continuar.</p>' : '') +
+    '<form class="checkout-form" id="checkoutForm">' +
+      '<h3>Dados para a entrega</h3>' +
+      '<label>Seu nome<input name="customerName" minlength="2" maxlength="100" autocomplete="name" required placeholder="Nome completo"></label>' +
+      '<label>Telefone com DDD<input name="customerPhone" type="tel" maxlength="20" autocomplete="tel" required placeholder="(41) 99999-9999"></label>' +
+      '<label>Endereço completo<input name="address" minlength="8" maxlength="300" autocomplete="street-address" required placeholder="Rua, número, bairro e complemento"></label>' +
+      '<label>Observações (opcional)<textarea name="notes" maxlength="500" placeholder="Referência, instruções para entrega..."></textarea></label>' +
+      '<label>Forma de pagamento para teste<select name="paymentMethod" required><option value="dinheiro_entrega">Dinheiro na entrega (simulação)</option><option value="pix_simulado">PIX (simulação, sem cobrança)</option></select></label>' +
+      '<div class="demo-warning">Pedido demonstrativo: nenhum PIX será gerado e nenhuma cobrança será realizada. Os dados informados serão gravados no banco de testes.</div>' +
+      '<button type="submit" ' + (belowMinimum ? 'disabled' : '') + '>Confirmar pedido de teste · ' + money(total) + '</button>' +
+    '</form>';
+}
 async function openStoreMenu(storeId) {
   const store = stores.find((item) => Number(item.id) === Number(storeId));
   if (!store) return;
-
   dialogTitle.textContent = store.name + " · Cardápio";
   dialogBody.innerHTML = '<p class="menu-intro">Carregando produtos do banco de dados...</p>';
   dialog.showModal();
-
   try {
     let products = productsByStore.get(store.id);
     if (!products) {
@@ -221,60 +305,49 @@ async function openStoreMenu(storeId) {
       products = data.products || [];
       productsByStore.set(store.id, products);
     }
-
     const visual = categoryVisuals[store.category] || { emoji: "🍽️" };
     const menu = products.length
-      ? '<div class="menu-grid">' + products.map((product) => {
-          const current = product.promo_cents && product.promo_cents < product.price_cents
-            ? product.promo_cents : product.price_cents;
-          return '<div class="menu-item"><div><strong>' + escapeHtml(product.name) +
-            '</strong><small>' + escapeHtml(product.description || "Produto demonstrativo") +
-            '</small></div><span class="menu-price">' + money(current) + '</span></div>';
-        }).join("") + '</div>'
+      ? '<div class="menu-grid">' + products.map((product) =>
+          '<div class="menu-item"><div class="menu-product-main"><strong>' + escapeHtml(product.name) +
+          '</strong><small>' + escapeHtml(product.description || "Produto demonstrativo") +
+          '</small></div><div class="menu-price-row"><span class="menu-price">' + money(productPrice(product)) +
+          '</span><button class="menu-add" type="button" data-add-product="' + Number(product.id) + '">+ Adicionar</button></div></div>'
+        ).join("") + '</div>'
       : '<div class="empty"><strong>Cardápio ainda sem produtos</strong>Os produtos desta loja poderão ser cadastrados no painel do comerciante.</div>';
-
     dialogTitle.textContent = visual.emoji + " " + store.name + " · Cardápio";
     dialogBody.innerHTML =
       '<p class="menu-intro">' + escapeHtml(store.description || "") +
       ' <strong>' + timeLabel(store.delivery_minutes) + '</strong> · Pedido mínimo ' +
-      money(store.minimum_order_cents) + '.</p>' +
-      menu +
-      '<p class="menu-intro" style="margin-top:18px">Produtos fictícios para teste. Carrinho, checkout e pagamento ainda não estão habilitados.</p>';
+      money(store.minimum_order_cents) + '.</p>' + menu +
+      '<p class="menu-intro" style="margin-top:18px">Produtos fictícios para teste. Nenhuma cobrança será realizada.</p>';
+    dialogBody.dataset.storeId = String(store.id);
   } catch (error) {
-    dialogBody.innerHTML = '<div class="empty"><strong>Não foi possível carregar o cardápio</strong>' +
-      escapeHtml(error.message) + '</div>';
+    dialogBody.innerHTML = '<div class="empty"><strong>Não foi possível carregar o cardápio</strong>' + escapeHtml(error.message) + '</div>';
   }
 }
 async function loadCatalog() {
   statusLine.innerHTML = '<span class="dot"></span> Conectando ao catálogo de demonstração no D1...';
   grid.innerHTML = '<div class="empty"><strong>Carregando lojas de teste</strong>Buscando estabelecimentos no banco de dados.</div>';
-
   try {
     const response = await fetch("/api/stores");
     const data = await response.json();
     if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível carregar as lojas.");
-
     stores = data.stores || [];
     await Promise.all(stores.map(async (store) => {
       try {
         const result = await fetch("/api/stores/" + encodeURIComponent(store.id) + "/products");
         const payload = await result.json();
         productsByStore.set(store.id, result.ok && payload.ok ? (payload.products || []) : []);
-      } catch {
-        productsByStore.set(store.id, []);
-      }
+      } catch { productsByStore.set(store.id, []); }
     }));
-
     statusLine.innerHTML = '<span class="dot"></span> Catálogo conectado ao banco D1 <span>·</span> lojas e produtos fictícios para teste';
     renderStores();
   } catch (error) {
     statusLine.innerHTML = '<span style="color:#c2410c">●</span> Não foi possível conectar ao catálogo';
-    grid.innerHTML = '<div class="empty"><strong>Falha ao carregar o catálogo</strong>' +
-      escapeHtml(error.message) + ' — confirme se as lojas de teste já foram inseridas no D1.</div>';
+    grid.innerHTML = '<div class="empty"><strong>Falha ao carregar o catálogo</strong>' + escapeHtml(error.message) + '</div>';
     count.textContent = "0 lojas";
   }
 }
-
 document.getElementById("categoryButtons").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-category]");
   if (button) setCategory(button.dataset.category);
@@ -283,9 +356,84 @@ grid.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-store]");
   if (button) openStoreMenu(Number(button.dataset.store));
 });
+dialogBody.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-add-product]");
+  if (!button) return;
+  const storeId = Number(dialogBody.dataset.storeId);
+  const store = stores.find((item) => Number(item.id) === storeId);
+  const product = (productsByStore.get(storeId) || []).find((item) => Number(item.id) === Number(button.dataset.addProduct));
+  if (store && product) addToCart(store, product);
+});
 document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
+dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+document.getElementById("openCart").addEventListener("click", () => {
+  renderCartDialog();
+  cartDialog.showModal();
+});
+document.getElementById("closeCart").addEventListener("click", () => cartDialog.close());
+cartDialog.addEventListener("click", (event) => { if (event.target === cartDialog) cartDialog.close(); });
+cartBody.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-cart-action]");
+  if (button) {
+    const id = Number(button.dataset.product);
+    const item = cart.get(id);
+    if (!item) return;
+    if (button.dataset.cartAction === "plus") item.quantity += 1;
+    if (button.dataset.cartAction === "minus") item.quantity -= 1;
+    if (button.dataset.cartAction === "remove" || item.quantity <= 0) cart.delete(id);
+    else cart.set(id, item);
+    updateCartCount();
+    renderCartDialog();
+    return;
+  }
+  if (event.target.closest("#continueShopping")) cartDialog.close();
+});
+cartBody.addEventListener("submit", async (event) => {
+  if (event.target.id !== "checkoutForm") return;
+  event.preventDefault();
+  if (!cart.size) return;
+  const form = event.target;
+  const button = form.querySelector('button[type="submit"]');
+  const formData = new FormData(form);
+  const payload = {
+    customerName: formData.get("customerName"),
+    customerPhone: formData.get("customerPhone"),
+    address: formData.get("address"),
+    notes: formData.get("notes"),
+    paymentMethod: formData.get("paymentMethod"),
+    items: [...cart.values()].map((item) => ({ productId: item.productId, quantity: item.quantity }))
+  };
+  button.disabled = true;
+  button.textContent = "Registrando pedido...";
+  try {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível registrar o pedido.");
+    cart.clear();
+    updateCartCount();
+    const order = data.order;
+    cartBody.innerHTML =
+      '<div class="success-order"><h3>Pedido de teste registrado!</h3>' +
+      '<p><strong>Pedido #' + Number(order.orderId) + '</strong> · ' + escapeHtml(order.storeName) + '</p>' +
+      '<p>Itens: ' + Number(order.itemCount) + '<br>Subtotal: ' + money(order.subtotalCents) +
+      '<br>Entrega simulada: ' + money(order.deliveryFeeCents) +
+      '<br><strong>Total: ' + money(order.totalCents) + '</strong></p>' +
+      '<p>Status: recebido · Pagamento: pendente, sem cobrança.</p>' +
+      '<p>Nenhuma transação financeira foi realizada.</p>' +
+      '<button type="button" class="primary" id="closeOrderSuccess">Continuar navegando</button></div>';
+    showToast("Pedido de demonstração #" + order.orderId + " registrado.");
+  } catch (error) {
+    showToast(error.message);
+    button.disabled = false;
+    button.textContent = "Tentar novamente";
+  }
+});
+cartBody.addEventListener("click", (event) => {
+  if (event.target.closest("#closeOrderSuccess")) cartDialog.close();
 });
 searchInput.addEventListener("input", renderStores);
 document.getElementById("searchForm").addEventListener("submit", (event) => {
@@ -300,6 +448,7 @@ document.getElementById("loginPreview").addEventListener("click", (event) => {
 document.getElementById("partnerPreview").addEventListener("click", () => {
   showToast("O cadastro de estabelecimentos será habilitado na próxima etapa.");
 });
+updateCartCount();
 loadCatalog();
 </script>
 </body>
