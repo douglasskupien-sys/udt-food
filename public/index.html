@@ -4,67 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
+<meta name="description" content="UDT FOOD — descubra estabelecimentos e sabores da sua cidade.">
 <title>UDT FOOD | A cidade pede. A UDT entrega.</title>
 <style>
-:root{--orange:#f97316;--orange-dark:#c2410c;--ink:#171717;--muted:#737373;--line:#eee7e1;--bg:#fffaf6;--card:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{text-decoration:none;color:inherit}.top{height:70px;background:#171717;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:2}
-.brand{font-size:25px;font-weight:950;letter-spacing:-1px}.brand b{color:#fb923c}.nav{display:flex;gap:22px;align-items:center}.nav a{color:#eee;font-size:14px}.nav .login{border:1px solid #555;border-radius:10px;padding:9px 14px}
-main{max-width:1120px;margin:auto;padding:28px 20px 54px}.hero{border-radius:24px;background:linear-gradient(115deg,#f97316,#c2410c);color:#fff;padding:42px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;min-height:270px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:340px;height:340px;border:42px solid #ffffff20;border-radius:50%;right:5%;top:-120px}
-.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffedd5;font-weight:800}.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero p{font-size:17px;color:#fff3e8;max-width:490px;line-height:1.5}.food-icon{font-size:118px;text-align:center;z-index:1;filter:drop-shadow(0 15px 12px #7c2d1266)}
-.search{display:flex;max-width:590px;background:#fff;padding:7px;border-radius:13px;margin-top:22px;gap:8px}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:#222}.search button,.cta{background:#171717;color:#fff;border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer}
-.location{margin:21px 0 27px;color:#666;font-size:13px}.dot{display:inline-block;width:8px;height:8px;background:#16a34a;border-radius:50%;margin-right:7px}
-.heading{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}.heading h2{font-size:24px;margin:0;letter-spacing:-.6px}.heading p{color:var(--muted);font-size:13px;margin:5px 0 0}
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.cat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 8px;text-align:center;font-weight:700;font-size:13px}.cat span{display:block;font-size:28px;margin-bottom:7px}
-.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.store{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.cover{height:125px;display:grid;place-items:center;font-size:57px;background:linear-gradient(135deg,#fed7aa,#fb923c)}.cover.green{background:linear-gradient(135deg,#bbf7d0,#4ade80)}.cover.pink{background:linear-gradient(135deg,#fecaca,#fb7185)}.cover.purple{background:linear-gradient(135deg,#ddd6fe,#8b5cf6)}.details{padding:14px}.details h3{font-size:17px;margin:0}.meta{font-size:12px;color:#777;margin:7px 0 12px}.foot{display:flex;justify-content:space-between;border-top:1px solid #f1ece7;padding-top:10px;font-size:12px;color:#666}.open{color:#16834a;font-weight:750}
-.partner{margin-top:30px;background:#211a16;color:#fff;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px}.partner h3{margin:0 0 5px;font-size:21px}.partner p{margin:0;color:#d6c9c1;font-size:13px}.partner .cta{background:#f97316}
-.notice{margin-top:17px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:10px 12px;font-size:11px;display:inline-block}
-footer{background:#171717;color:#aaa;text-align:center;padding:27px 15px;font-size:12px}footer b{color:#fb923c}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:28px}.food-icon{display:none}.categories{grid-template-columns:repeat(3,1fr)}.stores{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}.nav a:not(.login){display:none}}
-@media(max-width:520px){.top{height:62px;padding:0 15px}main{padding:17px 13px 40px}.hero{padding:24px 19px}.hero h1{font-size:39px}.hero p{font-size:15px}.categories{gap:7px}.cat{padding:13px 4px}.stores{grid-template-columns:1fr}.heading h2{font-size:21px}.partner{align-items:flex-start;flex-direction:column}.partner .cta{width:100%}}
+:root{--orange:#f97316;--orange2:#ea580c;--ink:#201b18;--muted:#82776f;--line:#eee6df;--bg:#fffaf6;--card:#fff;--green:#16834a;--shadow:0 14px 40px #39200c0c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+.top{height:72px;background:#191614;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1160px)/2));position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0002}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1.2px}.brand b{color:#fb923c}.nav{display:flex;gap:24px;align-items:center}.nav a{color:#eee7e1;font-size:13px;font-weight:650}.nav .nav-login{border:1px solid #61554d;border-radius:10px;padding:10px 15px}
+main{max-width:1160px;margin:auto;padding:26px 22px 58px}
+.hero{border-radius:25px;background:radial-gradient(circle at 83% 18%,#fb923c 0,#fb923c 9%,transparent 9.5%),linear-gradient(118deg,#f97316 0%,#dc4b0a 72%,#a93608 100%);color:#fff;padding:43px 46px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;min-height:292px;overflow:hidden;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff30;border-radius:50%;right:4%;top:-190px;z-index:-1}.hero:after{content:"";position:absolute;width:255px;height:255px;border:34px solid #ffffff18;border-radius:50%;right:12%;bottom:-190px;z-index:-1}
+.kicker{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#ffedd5;font-weight:850}.hero h1{font-size:clamp(39px,5vw,60px);line-height:.99;letter-spacing:-2.7px;margin:13px 0 12px}.hero p{font-size:16px;color:#fff3e8;max-width:520px;line-height:1.55;margin:0}.hero-art{font-size:132px;text-align:center;filter:drop-shadow(0 18px 14px #75280870);transform:rotate(-8deg)}
+.search{display:flex;max-width:560px;background:#fff;padding:6px;border-radius:13px;margin-top:23px;gap:7px;box-shadow:0 8px 28px #7c2d122b}.search .search-icon{align-self:center;padding-left:10px;color:#a49a92}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px 8px;color:#28221e;background:transparent}.search button,.primary{background:#211a16;color:#fff;border:0;border-radius:9px;padding:11px 17px;font-weight:800;cursor:pointer}.search button:hover,.primary:hover{background:#080706}
+.statusline{display:flex;align-items:center;gap:8px;margin:18px 0 28px;color:#756a62;font-size:12px}.dot{width:8px;height:8px;background:#16a34a;border-radius:50%;display:inline-block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 0 16px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.8px}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}.mini-label{font-size:11px;color:#a34c16;background:#fff1e5;border:1px solid #fed7aa;border-radius:30px;padding:7px 11px;font-weight:800;white-space:nowrap}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.category{border:1px solid var(--line);border-radius:17px;background:#fff;padding:17px 9px 14px;text-align:center;cursor:pointer;transition:.18s;box-shadow:0 3px 12px #39200c05;color:var(--ink)}.category:hover{transform:translateY(-3px);border-color:#fdba74;box-shadow:var(--shadow)}.category.active{border:2px solid var(--orange);background:#fff5ec;padding:16px 8px 13px;box-shadow:0 8px 20px #f9731617}.category .emoji{font-size:30px;display:block;margin-bottom:8px}.category strong{display:block;font-size:13px}.category small{display:block;color:#958980;font-size:10px;margin-top:4px}
+.listing{margin-top:32px}.listing-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}.listing-head h2{font-size:25px;letter-spacing:-.8px;margin:0}.listing-head p{color:var(--muted);font-size:13px;margin:5px 0 0}.result-count{font-size:12px;color:#85786f}
+.stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.store{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #39200c08;transition:.2s}.store:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.store-cover{height:153px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.store-cover:before,.store-cover:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%}.store-cover:before{width:185px;height:185px;right:-38px;top:-100px}.store-cover:after{width:125px;height:125px;left:-37px;bottom:-85px}.food-emoji{font-size:70px;filter:drop-shadow(0 8px 7px #4b270b35);z-index:1}.cover-orange{background:linear-gradient(135deg,#ffedd5,#fb923c)}.cover-red{background:linear-gradient(135deg,#fecaca,#f87171)}.cover-green{background:linear-gradient(135deg,#dcfce7,#4ade80)}.cover-pink{background:linear-gradient(135deg,#fce7f3,#f9a8d4)}.cover-purple{background:linear-gradient(135deg,#ede9fe,#a78bfa)}.cover-yellow{background:linear-gradient(135deg,#fef9c3,#facc15)}.cover-blue{background:linear-gradient(135deg,#dbeafe,#60a5fa)}
+.store-badge{position:absolute;top:12px;left:12px;background:#ffffffdf;color:#6c381a;border-radius:30px;padding:6px 9px;font-size:10px;font-weight:850;z-index:1}.store-info{padding:15px}.store-title-line{display:flex;justify-content:space-between;gap:8px;align-items:start}.store h3{font-size:17px;margin:0;letter-spacing:-.3px}.rating{font-size:12px;color:#8b5b11;font-weight:850;white-space:nowrap}.store-desc{font-size:12px;color:#847970;margin:6px 0 13px;line-height:1.45}.store-meta{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1ece7;padding-top:11px;font-size:11px;color:#756a62}.delivery{color:var(--green);font-weight:800}.card-action{width:100%;margin-top:13px;border:1px solid #f2d9c5;background:#fff8f1;color:#a34510;border-radius:10px;padding:10px;font-size:12px;font-weight:850;cursor:pointer}.card-action:hover{background:#fff0e2;border-color:#fdba74}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed #e8d8ca;border-radius:16px;padding:34px;text-align:center;color:#81756c}.empty strong{display:block;color:#372d26;margin-bottom:5px}
+.partner{margin-top:34px;background:#221a15;color:#fff;border-radius:20px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.partner h3{margin:0 0 6px;font-size:22px}.partner p{margin:0;color:#d6c9c1;font-size:13px}.partner .primary{background:#f97316}.fineprint{margin-top:17px;color:#9a4a16;background:#fff5eb;border:1px solid #fed7aa;border-radius:10px;padding:11px 13px;font-size:11px;display:inline-flex;gap:8px;align-items:center}
+footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-size:12px}footer b{color:#fb923c}
+.dialog{width:min(680px,calc(100% - 28px));max-height:min(85vh,800px);border:0;border-radius:20px;padding:0;box-shadow:0 24px 80px #0005;color:var(--ink)}.dialog::backdrop{background:#160f0bd1;backdrop-filter:blur(3px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;border-bottom:1px solid var(--line)}.dialog-top h2{font-size:20px;margin:0}.close{border:0;background:#f5eee8;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.dialog-body{padding:20px 22px;overflow:auto}.menu-intro{color:#7c7067;font-size:13px;margin:0 0 17px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.menu-item{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.menu-item strong{font-size:13px;display:block}.menu-item small{display:block;color:#8a7e74;font-size:11px;margin-top:4px}.menu-price{font-weight:850;font-size:13px;white-space:nowrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#211a16;color:white;border-radius:12px;padding:12px 17px;font-size:13px;box-shadow:0 10px 35px #0003;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.categories{grid-template-columns:repeat(3,1fr)}.stores{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:34px}.hero-art{font-size:105px}.nav{gap:13px}}
+@media(max-width:600px){.top{height:62px;padding:0 15px}.nav{gap:8px}.nav a:not(.nav-login){display:none}.nav .nav-login{padding:8px 11px;font-size:12px}main{padding:16px 13px 40px}.hero{grid-template-columns:1fr;padding:27px 21px;min-height:0}.hero h1{font-size:42px}.hero p{font-size:14px}.hero-art{display:none}.search{margin-top:19px}.search button{padding:10px 12px}.section-head h2,.listing-head h2{font-size:21px}.categories{gap:8px}.category{padding:13px 5px 11px}.category.active{padding:12px 4px 10px}.category .emoji{font-size:27px}.category strong{font-size:12px}.category small{font-size:9px}.stores{grid-template-columns:1fr}.store-cover{height:135px}.partner{align-items:flex-start;flex-direction:column;padding:23px}.partner .primary{width:100%}.menu-grid{grid-template-columns:1fr}.dialog-body{padding:16px}.dialog-top{padding:15px 16px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><span>UDT</span> <b>FOOD</b></a>
-  <nav class="nav"><a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a><a class="login" href="#entrar">Entrar</a></nav>
+  <a class="brand" href="#" aria-label="UDT FOOD início">UDT <b>FOOD</b></a>
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a>
+    <a class="nav-login" href="#entrar" id="loginPreview">Entrar</a>
+  </nav>
 </header>
 <main>
   <section class="hero">
     <div>
       <div class="kicker">Delivery da sua cidade</div>
       <h1>A cidade pede.<br>A UDT entrega.</h1>
-      <p>Seus sabores favoritos e comércios locais em um só lugar. Peça com praticidade e receba onde estiver.</p>
-      <form class="search" onsubmit="event.preventDefault();document.querySelector('#lojas').scrollIntoView({behavior:'smooth'})">
-        <input aria-label="Buscar estabelecimento" placeholder="O que você está procurando?">
+      <p>Descubra restaurantes, mercados e pequenos negócios perto de você. Seus sabores favoritos em um só lugar.</p>
+      <form class="search" id="searchForm">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" aria-label="Buscar loja ou produto" placeholder="Busque por loja, categoria ou produto...">
         <button type="submit">Buscar</button>
       </form>
     </div>
-    <div class="food-icon" aria-hidden="true">🍔</div>
+    <div class="hero-art" aria-hidden="true">🍔</div>
   </section>
-  <div class="location"><span class="dot"></span> Ambiente de demonstração · localização ilustrativa</div>
+  <div class="statusline"><span class="dot"></span> Prévia interativa do UDT FOOD <span>·</span> navegue pelas categorias e cardápios</div>
+
   <section id="categorias">
-    <div class="heading"><div><h2>Explore por categoria</h2><p>Encontre o que combina com seu momento</p></div></div>
-    <div class="categories">
-      <a class="cat" href="#lojas"><span>🍔</span>Lanches</a>
-      <a class="cat" href="#lojas"><span>🍕</span>Pizzarias</a>
-      <a class="cat" href="#lojas"><span>🍣</span>Japonesa</a>
-      <a class="cat" href="#lojas"><span>🥗</span>Saudável</a>
-      <a class="cat" href="#lojas"><span>🛒</span>Mercados</a>
-      <a class="cat" href="#lojas"><span>🍰</span>Doces</a>
+    <div class="section-head">
+      <div><h2>O que você está com vontade hoje?</h2><p>Escolha uma categoria para explorar os estabelecimentos</p></div>
+      <span class="mini-label">6 categorias</span>
+    </div>
+    <div class="categories" id="categoryButtons">
+      <button class="category active" type="button" data-category="all"><span class="emoji">✨</span><strong>Todas</strong><small>Ver tudo</small></button>
+      <button class="category" type="button" data-category="lanches"><span class="emoji">🍔</span><strong>Lanches</strong><small>Hambúrgueres e mais</small></button>
+      <button class="category" type="button" data-category="pizzarias"><span class="emoji">🍕</span><strong>Pizzarias</strong><small>Fatias e pizzas</small></button>
+      <button class="category" type="button" data-category="japonesa"><span class="emoji">🍣</span><strong>Japonesa</strong><small>Sushi e temaki</small></button>
+      <button class="category" type="button" data-category="saudavel"><span class="emoji">🥗</span><strong>Saudável</strong><small>Leve e fresco</small></button>
+      <button class="category" type="button" data-category="mercados"><span class="emoji">🛒</span><strong>Mercados</strong><small>Para sua casa</small></button>
+      <button class="category" type="button" data-category="doces"><span class="emoji">🍰</span><strong>Doces</strong><small>Sobremesas e cafés</small></button>
     </div>
   </section>
-  <section id="lojas">
-    <div class="heading"><div><h2>Estabelecimentos em destaque</h2><p>Uma prévia de como as lojas poderão aparecer</p></div></div>
-    <div class="stores">
-      <article class="store"><div class="cover">🍕</div><div class="details"><h3>Pizza da Praça</h3><div class="meta">Pizzaria · A partir de R$ 29,90</div><div class="foot"><span class="open">● Exemplo de loja</span><span>30–45 min</span></div></div></article>
-      <article class="store"><div class="cover green">🍔</div><div class="details"><h3>Brasa Burger</h3><div class="meta">Hamburgueria · A partir de R$ 22,00</div><div class="foot"><span class="open">● Exemplo de loja</span><span>25–40 min</span></div></div></article>
-      <article class="store"><div class="cover pink">🍣</div><div class="details"><h3>Temaki House</h3><div class="meta">Comida japonesa · A partir de R$ 34,90</div><div class="foot"><span class="open">● Exemplo de loja</span><span>40–55 min</span></div></div></article>
+
+  <section class="listing" id="lojas">
+    <div class="listing-head">
+      <div><h2 id="listingTitle">Estabelecimentos em destaque</h2><p id="listingSubtitle">Explore opções de todas as categorias</p></div>
+      <span class="result-count" id="resultCount">12 opções demonstrativas</span>
     </div>
+    <div class="stores" id="storeGrid" aria-live="polite"></div>
   </section>
-  <section class="partner" id="parceiro"><div><h3>Tem um negócio na cidade?</h3><p>Faça parte da UDT FOOD e leve seus produtos a novos clientes.</p></div><a class="cta" href="mailto:parcerias@udtfood.com.br">Quero ser parceiro</a></section>
-  <div class="notice">Prévia visual de demonstração. Lojas, produtos, prazos e valores são fictícios.</div>
+
+  <section class="partner" id="parceiro">
+    <div><h3>Tem um negócio na cidade?</h3><p>Faça parte da UDT FOOD e apresente seus produtos a novos clientes.</p></div>
+    <button class="primary" type="button" id="partnerPreview">Quero ser parceiro</button>
+  </section>
+  <div class="fineprint"><span>ⓘ</span> Ambiente de demonstração: nomes, lojas, produtos, preços, avaliações e prazos são fictícios.</div>
 </main>
 <footer>© 2026 <b>UDT FOOD</b> · A cidade pede. A UDT entrega.</footer>
+
+<dialog class="dialog" id="storeDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top"><h2 id="dialogTitle">Cardápio</h2><button class="close" id="closeDialog" aria-label="Fechar">×</button></div>
+  <div class="dialog-body" id="dialogBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const stores = [
+ {id:1,cat:"lanches",name:"Brasa Burger",type:"Hamburgueria artesanal",emoji:"🍔",cover:"cover-orange",tag:"Mais pedido",rating:"4,8",delivery:"25–40 min",minimum:"Pedido mín. R$ 20",desc:"Hambúrgueres na brasa, combinações clássicas e molhos da casa.",products:[["Smash da Casa","Pão, carne, queijo e molho especial","R$ 26,90"],["Bacon Crocante","Burger, bacon, cheddar e cebola","R$ 32,90"],["Batata da Casa","Batata frita com tempero especial","R$ 14,00"]]},
+ {id:2,cat:"lanches",name:"Dogão da Vila",type:"Lanches e hot dogs",emoji:"🌭",cover:"cover-yellow",tag:"Clássicos",rating:"4,7",delivery:"20–35 min",minimum:"Pedido mín. R$ 15",desc:"Hot dogs completos, prensados e porções para compartilhar.",products:[["Dogão Completo","Salsicha, purê, milho, batata palha e molho","R$ 18,90"],["Prensado Especial","Presunto, queijo, tomate e orégano","R$ 16,00"],["Combo Família","3 hot dogs e 1 porção de fritas","R$ 49,90"]]},
+ {id:3,cat:"pizzarias",name:"Pizza da Praça",type:"Pizzaria",emoji:"🍕",cover:"cover-red",tag:"Forno a lenha",rating:"4,9",delivery:"30–45 min",minimum:"Pedido mín. R$ 29",desc:"Pizzas artesanais, massa de fermentação lenta e ingredientes selecionados.",products:[["Margherita","Muçarela, tomate, manjericão e molho","R$ 39,90"],["Calabresa Especial","Calabresa, cebola e muçarela","R$ 44,90"],["Quatro Queijos","Muçarela, provolone, parmesão e gorgonzola","R$ 49,90"]]},
+ {id:4,cat:"pizzarias",name:"Forno & Lenha",type:"Pizzaria e calzones",emoji:"🪵",cover:"cover-orange",tag:"Massa artesanal",rating:"4,8",delivery:"35–50 min",minimum:"Pedido mín. R$ 35",desc:"Receitas tradicionais e sabores especiais para dividir.",products:[["Frango Cremoso","Frango, requeijão e milho","R$ 46,90"],["Portuguesa","Presunto, ovo, cebola, ervilha e muçarela","R$ 47,90"],["Calzone da Casa","Recheio de queijo e presunto","R$ 34,90"]]},
+ {id:5,cat:"japonesa",name:"Temaki House",type:"Comida japonesa",emoji:"🍣",cover:"cover-pink",tag:"Combos especiais",rating:"4,9",delivery:"40–55 min",minimum:"Pedido mín. R$ 34",desc:"Sushis preparados na hora, temakis e combinados para compartilhar.",products:[["Temaki Salmão","Salmão, arroz e cream cheese","R$ 29,90"],["Combo 20 peças","Seleção de uramakis e hossomakis","R$ 54,90"],["Hot Roll","Sushi empanado com molho da casa","R$ 32,00"]]},
+ {id:6,cat:"japonesa",name:"Sushi do Bairro",type:"Sushi e yakisoba",emoji:"🍱",cover:"cover-purple",tag:"Oriental",rating:"4,7",delivery:"35–50 min",minimum:"Pedido mín. R$ 30",desc:"Combinados, pratos quentes e opções para quem está conhecendo a culinária japonesa.",products:[["Yakisoba","Legumes, macarrão e molho oriental","R$ 36,90"],["Combinado  salmão","Seleção de 15 peças","R$ 49,90"],["Hot Philadelphia","Salmão, cream cheese e cebolinha","R$ 31,90"]]},
+ {id:7,cat:"saudavel",name:"Verde Leve",type:"Comida saudável",emoji:"🥗",cover:"cover-green",tag:"Leve e fresco",rating:"4,8",delivery:"25–40 min",minimum:"Pedido mín. R$ 22",desc:"Saladas, bowls e refeições equilibradas preparadas diariamente.",products:[["Bowl Mediterrâneo","Grãos, folhas, tomate e frango","R$ 29,90"],["Salada da Horta","Mix de folhas, legumes e molho cítrico","R$ 24,90"],["Suco Natural","Suco de fruta da estação","R$ 9,90"]]},
+ {id:8,cat:"saudavel",name:"Bowl Fit",type:"Marmitas e bowls",emoji:"🥑",cover:"cover-yellow",tag:"Equilibrado",rating:"4,8",delivery:"30–45 min",minimum:"Pedido mín. R$ 25",desc:"Marmitas, proteínas e acompanhamentos para sua rotina.",products:[["Frango Fit","Frango grelhado, arroz integral e legumes","R$ 27,90"],["Bowl Proteico","Frango, quinoa, folhas e abacate","R$ 32,90"],["Marmita Veggie","Legumes, grãos e molho de ervas","R$ 25,90"]]},
+ {id:9,cat:"mercados",name:"Mercado Bom Preço",type:"Mercado e mercearia",emoji:"🛒",cover:"cover-blue",tag:"Dia a dia",rating:"4,7",delivery:"20–35 min",minimum:"Pedido mín. R$ 25",desc:"Itens essenciais, bebidas, mercearia e produtos para sua casa.",products:[["Kit Café da Manhã","Café, leite, pão e manteiga","R$ 29,90"],["Hortifruti básico","Seleção demonstrativa de frutas e legumes","R$ 24,90"],["Água mineral 1,5 L","Unidade","R$ 4,50"]]},
+ {id:10,cat:"mercados",name:"Hortifruti Local",type:"Frutas, verduras e legumes",emoji:"🥬",cover:"cover-green",tag:"Fresquinho",rating:"4,9",delivery:"25–40 min",minimum:"Pedido mín. R$ 20",desc:"Frutas, verduras e legumes para abastecer a semana.",products:[["Cesta de frutas","Seleção de frutas da estação","R$ 32,90"],["Folhas frescas","Alface, rúcula e cheiro-verde","R$ 12,90"],["Tomate 1 kg","Produto vendido por quilo","R$ 8,90"]]},
+ {id:11,cat:"doces",name:"Doce Encanto",type:"Confeitaria e sobremesas",emoji:"🧁",cover:"cover-pink",tag:"Feito com carinho",rating:"4,9",delivery:"25–40 min",minimum:"Pedido mín. R$ 18",desc:"Bolos, doces, tortas e sobremesas para adoçar o seu dia.",products:[["Brownie","Brownie de chocolate","R$ 12,00"],["Fatia de bolo","Sabor do dia","R$ 14,90"],["Caixa de brigadeiros","6 unidades sortidas","R$ 24,90"]]},
+ {id:12,cat:"doces",name:"Gelato da Praça",type:"Sorvetes e cafés",emoji:"🍨",cover:"cover-purple",tag:"Pausa gostosa",rating:"4,8",delivery:"20–35 min",minimum:"Pedido mín. R$ 16",desc:"Gelatos, milk-shakes e cafés para qualquer hora.",products:[["Gelato 2 sabores","Escolha dois sabores","R$ 16,90"],["Milk-shake","Chocolate ou morango","R$ 19,90"],["Café gelado","Café, leite e gelo","R$ 12,00"]]}
+];
+const categoryNames={all:"Todas as categorias",lanches:"Lanches",pizzarias:"Pizzarias",japonesa:"Comida japonesa",saudavel:"Comida saudável",mercados:"Mercados",doces:"Doces"};
+let activeCategory="all";
+const grid=document.getElementById("storeGrid");
+const title=document.getElementById("listingTitle");
+const subtitle=document.getElementById("listingSubtitle");
+const count=document.getElementById("resultCount");
+const searchInput=document.getElementById("searchInput");
+const dialog=document.getElementById("storeDialog");
+const dialogTitle=document.getElementById("dialogTitle");
+const dialogBody=document.getElementById("dialogBody");
+const toast=document.getElementById("toast");
+let toastTimer;
+function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
+function renderStores(){
+ const term=searchInput.value.trim().toLocaleLowerCase("pt-BR");
+ const visible=stores.filter(s=>{
+  const categoryMatch=activeCategory==="all"||s.cat===activeCategory;
+  const searchable=[s.name,s.type,s.desc,...s.products.flat()].join(" ").toLocaleLowerCase("pt-BR");
+  return categoryMatch&&(!term||searchable.includes(term));
+ });
+ title.textContent=activeCategory==="all"?"Estabelecimentos em destaque":categoryNames[activeCategory];
+ subtitle.textContent=term?"Resultados para “"+searchInput.value.trim()+"”":activeCategory==="all"?"Explore opções de todas as categorias":"Estabelecimentos demonstrativos desta categoria";
+ count.textContent=visible.length+" "+(visible.length===1?"opção":"opções")+" demonstrativas";
+ grid.innerHTML="";
+ if(!visible.length){grid.innerHTML='<div class="empty"><strong>Nenhum estabelecimento encontrado</strong>Experimente outra busca ou escolha uma categoria diferente.</div>';return;}
+ visible.forEach(s=>{
+  const card=document.createElement("article");card.className="store";
+  card.innerHTML='<div class="store-cover '+s.cover+'"><span class="store-badge">'+s.tag+'</span><span class="food-emoji" aria-hidden="true">'+s.emoji+'</span></div>'+
+  '<div class="store-info"><div class="store-title-line"><h3>'+s.name+'</h3><span class="rating">★ '+s.rating+'</span></div>'+
+  '<p class="store-desc">'+s.type+' · '+s.desc+'</p><div class="store-meta"><span class="delivery">● '+s.delivery+'</span><span>'+s.minimum+'</span></div>'+
+  '<button class="card-action" type="button" data-store="'+s.id+'">Ver cardápio e produtos</button></div>';
+  grid.appendChild(card);
+ });
+}
+function setCategory(category){
+ activeCategory=category;
+ document.querySelectorAll(".category").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===category));
+ renderStores();
+ document.getElementById("lojas").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("categoryButtons").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-category]");
+ if(button)setCategory(button.dataset.category);
+});
+grid.addEventListener("click",event=>{
+ const button=event.target.closest("button[data-store]");
+ if(!button)return;
+ const store=stores.find(s=>s.id===Number(button.dataset.store));
+ if(!store)return;
+ dialogTitle.textContent=store.name+" · Cardápio";
+ dialogBody.innerHTML='<p class="menu-intro">'+store.desc+' <strong>'+store.delivery+'</strong> · '+store.minimum+'.</p><div class="menu-grid">'+
+ store.products.map((p,i)=>'<div class="menu-item"><div><strong>'+p[0]+'</strong><small>'+p[1]+'</small></div><span class="menu-price">'+p[2]+'</span></div>').join("")+
+ '</div><p class="menu-intro" style="margin-top:18px">Prévia ilustrativa. A compra e o pagamento ainda não estão habilitados.</p>';
+ dialog.showModal();
+});
+document.getElementById("closeDialog").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+searchInput.addEventListener("input",renderStores);
+document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();renderStores();document.getElementById("lojas").scrollIntoView({behavior:"smooth"});});
+document.getElementById("loginPreview").addEventListener("click",event=>{event.preventDefault();showToast("A área de acesso será ativada na próxima etapa do projeto.");});
+document.getElementById("partnerPreview").addEventListener("click",()=>showToast("O cadastro de estabelecimentos será habilitado na próxima etapa."));
+renderStores();
+</script>
 </body>
 </html>
