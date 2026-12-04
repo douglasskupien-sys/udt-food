@@ -40,7 +40,7 @@ footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-si
   <nav class="nav" aria-label="Navegação principal">
     <a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a>
     <button class="cart-open" type="button" id="openCart">🛒 Carrinho <b id="cartCount">0</b></button>
-    <a class="nav-login" href="#entrar" id="loginPreview">Entrar</a>
+    <a class="nav-login" href="/entrar" id="loginPreview">Entrar</a>
   </nav>
 </header>
 <main>
@@ -440,10 +440,6 @@ document.getElementById("searchForm").addEventListener("submit", (event) => {
   event.preventDefault();
   renderStores();
   document.getElementById("lojas").scrollIntoView({ behavior: "smooth" });
-});
-document.getElementById("loginPreview").addEventListener("click", (event) => {
-  event.preventDefault();
-  showToast("A área de acesso será ativada na próxima etapa do projeto.");
 });
 document.getElementById("partnerPreview").addEventListener("click", () => {
   showToast("O cadastro de estabelecimentos será habilitado na próxima etapa.");
