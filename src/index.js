@@ -1,18 +1,7 @@
 const REQUIRED_TABLES = [
-  "users",
-  "stores",
-  "products",
-  "orders",
-  "suborders",
-  "order_items",
-  "settings",
-  "audit_log",
-  "coupons",
-  "support_tickets",
-  "product_options",
-  "store_hours",
-  "courier_profiles",
-  "delivery_assignments"
+  "users", "stores", "products", "orders", "suborders", "order_items",
+  "settings", "audit_log", "coupons", "support_tickets", "product_options",
+  "store_hours", "courier_profiles", "delivery_assignments"
 ];
 
 function json(data, status = 200) {
@@ -43,15 +32,11 @@ export default {
       return json({ ok: false, error: "Método não permitido." }, 405);
     }
 
-    if (url.pathname === "/api/db/health") {
-      if (!env.DB) {
-        return json({
-          ok: false,
-          database: "not_configured",
-          message: "Adicione ao Worker um binding D1 com o nome DB."
-        }, 503);
-      }
+    if (url.pathname.startsWith("/api/") && !env.DB) {
+      return json({ ok: false, error: "Banco de dados ainda não configurado." }, 503);
+    }
 
+    if (url.pathname === "/api/db/health") {
       try {
         const result = await env.DB
           .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
@@ -66,34 +51,60 @@ export default {
           table_count: existing.size,
           missing_table_count: missing.length
         });
-      } catch (error) {
-        return json({
-          ok: false,
-          database: "error",
-          message: "Não foi possível consultar o banco D1."
-        }, 500);
+      } catch {
+        return json({ ok: false, database: "error", message: "Não foi possível consultar o banco D1." }, 500);
       }
     }
 
     if (url.pathname === "/api/stores") {
-      if (!env.DB) {
-        return json({ ok: false, error: "Banco de dados ainda não configurado." }, 503);
-      }
-
       try {
-        const result = await env.DB.prepare(
-          `SELECT id, name, category, description, cover_url,
-                  delivery_minutes, minimum_order_cents,
-                  accepting_orders, is_open
-           FROM stores
-           WHERE status = 'approved' AND accepting_orders = 1
-           ORDER BY name
-           LIMIT 100`
-        ).all();
+        const category = (url.searchParams.get("category") || "").trim().toLowerCase();
+        let query = `SELECT id, name, category, description, cover_url,
+                           delivery_minutes, minimum_order_cents,
+                           accepting_orders, is_open
+                    FROM stores
+                    WHERE status = 'approved' AND accepting_orders = 1`;
+        const params = [];
+
+        if (category && category !== "all") {
+          query += " AND category = ?";
+          params.push(category);
+        }
+
+        query += " ORDER BY name LIMIT 100";
+        const result = await env.DB.prepare(query).bind(...params).all();
 
         return json({ ok: true, stores: result.results || [] });
-      } catch (error) {
+      } catch {
         return json({ ok: false, error: "Não foi possível carregar os estabelecimentos." }, 500);
+      }
+    }
+
+    const productsMatch = url.pathname.match(/^\/api\/stores\/(\d+)\/products$/);
+    if (productsMatch) {
+      const storeId = Number(productsMatch[1]);
+
+      try {
+        const store = await env.DB.prepare(
+          "SELECT id FROM stores WHERE id = ? AND status = 'approved' AND accepting_orders = 1"
+        ).bind(storeId).first();
+
+        if (!store) {
+          return json({ ok: false, error: "Estabelecimento não encontrado." }, 404);
+        }
+
+        const result = await env.DB.prepare(
+          `SELECT id, store_id, name, description, price_cents, promo_cents,
+                  category, photo_url, available
+           FROM products
+           WHERE store_id = ? AND available = 1
+           ORDER BY category, name
+           LIMIT 200`
+        ).bind(storeId).all();
+
+        return json({ ok: true, products: result.results || [] });
+      } catch {
+        return json({ ok: false, error: "Não foi possível carregar o cardápio." }, 500);
       }
     }
 
