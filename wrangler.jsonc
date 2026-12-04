@@ -8,6 +8,14 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "udt-food-db",
+      "database_id": "7a0f62c7-136d-4758-8f4c-69c3c06b7ec3",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   }
