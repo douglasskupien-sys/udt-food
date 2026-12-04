@@ -1,5 +1,3 @@
--- UDT FOOD: contas fictícias de proprietários para lojas de demonstração.
--- Não são contas de login. A autenticação ainda não foi implementada.
 INSERT OR IGNORE INTO users (id, name, email, phone, password_hash, role, status, permissions)
 VALUES
   (9001, 'Responsável Loja Lanches Demo', 'demo.lanches@udtfood.invalid', '', 'DEMO_ONLY_NO_LOGIN', 'merchant', 'active', '["demo"]'),
