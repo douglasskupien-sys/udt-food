@@ -2,34 +2,35 @@
 
 Plataforma de delivery em desenvolvimento na Cloudflare Workers + D1.
 
-## Catálogo de teste
+## Funcionalidades demonstrativas implementadas
 
-A interface pública consome dados do D1:
-- `GET /api/stores`: lista lojas aprovadas.
+- Vitrine com filtros por categoria, pesquisa, seis lojas fictícias e cardápios consultados do D1.
+- Carrinho de compra de uma loja por vez.
+- Ajuste de quantidades, subtotal, taxa demonstrativa de entrega e validação do pedido mínimo.
+- Checkout de teste com nome, telefone, endereço, observações e forma de pagamento apenas simulada.
+- Registro de pedidos no D1 com validação de produtos e preços feita no servidor.
+
+## Rotas da API
+
+- `GET /api/health`: verifica o Worker.
+- `GET /api/db/health`: verifica o banco e as tabelas esperadas.
+- `GET /api/stores`: lista estabelecimentos aprovados.
 - `GET /api/stores?category=lanches`: filtra por categoria.
-- `GET /api/stores/:id/products`: consulta produtos disponíveis da loja.
-- `GET /api/db/health`: verifica conexão e tabelas.
+- `GET /api/stores/:id/products`: consulta cardápio.
+- `POST /api/demo/seed`: prepara dados fictícios de teste.
+- `POST /api/orders`: cria um pedido demonstrativo sem pagamento real.
 
-## Inserir dados fictícios no D1
+## Dados de demonstração
 
-Execute os três arquivos, nesta ordem, no Console do banco `udt-food-db`:
+Os dados do catálogo podem ser preparados pela página temporária `/demo-setup`. Ela cria seis lojas, dezoito produtos, proprietários fictícios, conta técnica de cliente demonstrativo e a tabela de contato dos pedidos.
 
-1. `seed/001_demo_users.sql`
-2. `seed/002_demo_stores.sql`
-3. `seed/003_demo_products.sql`
+## Limitações conhecidas
 
-Cada arquivo contém um único comando INSERT com vários registros. Execute um arquivo por vez. Os comandos usam `INSERT OR IGNORE` e podem ser repetidos sem duplicar os IDs de demonstração.
+- Não há autenticação real nem contas de cliente/comerciante funcionais.
+- O checkout é apenas demonstrativo. PIX, dinheiro e qualquer outra opção são rótulos de simulação; não há cobrança ou transação.
+- O carrinho permite produtos de um único estabelecimento por pedido.
+- A taxa de entrega demonstrativa está definida em R$ 6,00.
+- Os nomes, lojas, preços, endereços e produtos são fictícios.
+- Antes de produção, implementar autenticação, proteção contra abuso, privacidade/consentimento, regras de frete, pagamentos reais, notificações, operação de entregadores, painel administrativo e revisão de segurança.
 
-As lojas são fictícias e usam endereços apenas ilustrativos. As contas de proprietários são registros de apoio e **não são credenciais de login**.
-
-## Teste após inserir os dados
-
-- `https://udt-food.douglasskupien.workers.dev/api/stores`
-- `https://udt-food.douglasskupien.workers.dev/api/stores/1001/products`
-- `https://udt-food.douglasskupien.workers.dev`
-
-A vitrine mostra categorias e cardápios consultados do D1. Ainda não há autenticação, carrinho persistente, finalização de compra, pagamentos, nem painel administrativo operacional.
-
-## Desenvolvimento
-
-Código-fonte e histórico ficam no GitHub. A Cloudflare implanta após commits na branch conectada.
+Código-fonte e histórico ficam no GitHub. A Cloudflare implanta a partir da branch conectada.
