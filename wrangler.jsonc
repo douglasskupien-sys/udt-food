@@ -12,7 +12,8 @@
       "/entrar",
       "/painel-loja",
       "/administracao",
-      "/minha-conta"
+      "/minha-conta",
+      "/painel-entregador"
     ]
   },
   "d1_databases": [
