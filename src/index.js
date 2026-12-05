@@ -215,6 +215,14 @@ async function createDemoOrder(db,body,customerId=9999) {
 async function createUser(db,body,role) {
   const name=cleanText(body.name,100),email=String(body.email||"").trim().toLowerCase(),password=String(body.password||"");
   if(!name||!validEmail(email)||password.length<10||password.length>128) throw new Error("Informe nome, e-mail válido e senha entre 10 e 128 caracteres.");
+  let courierDocument="",vehicleType="bike",vehicleInfo="";
+  if(role==="courier"){
+    courierDocument=String(body.document||"").replace(/\D/g,"");
+    vehicleType=String(body.vehicleType||"bike");
+    vehicleInfo=cleanText(body.vehicleInfo,120);
+    if(courierDocument.length!==11) throw new Error("Informe um CPF com 11 números.");
+    if(!["bike","motorcycle","car","other"].includes(vehicleType)) throw new Error("Selecione um veículo válido.");
+  }
   const result=await db.prepare("INSERT INTO users(name,email,phone,password_hash,role,status,permissions) VALUES(?,?,?,?,?,'active','[]')")
     .bind(name,email,cleanText(body.phone,30),await hashPassword(password),role).run();
   const userId=Number(result.meta?.last_row_id);
@@ -223,6 +231,10 @@ async function createUser(db,body,role) {
     if(!storeName) throw new Error("Informe o nome do estabelecimento.");
     await db.prepare("INSERT INTO stores(owner_id,name,category,phone,address,description,delivery_minutes,status,is_open,accepting_orders) VALUES(?,?,?,?,?,?,?,'pending',0,1)")
       .bind(userId,storeName,cleanText(body.category,60)||"outros",cleanText(body.phone,30),cleanText(body.address,300),cleanText(body.description,500),Math.max(5,Math.min(240,Number(body.deliveryMinutes)||45))).run();
+  }
+  if(role==="courier"){
+    await db.prepare("INSERT INTO courier_profiles(user_id,document,vehicle_type,vehicle_info,status,is_online) VALUES(?,?,?,?,'pending',0)")
+      .bind(userId,courierDocument,vehicleType,vehicleInfo).run();
   }
   return userId;
 }
@@ -239,12 +251,12 @@ async function handleApi(request,env,url) {
   }
   if(url.pathname==="/api/auth/register"&&method==="POST"){
     try{
-      const body=await parseBody(request),role=body.role==="merchant"?"merchant":"customer";
+      const body=await parseBody(request),role=["merchant","courier"].includes(body.role)?body.role:"customer";
       const userId=await createUser(db,body,role);
       const auth=await createSession(db,userId);
       const me=await db.prepare("SELECT id,name,email,phone,role,permissions FROM users WHERE id=?").bind(userId).first();
       await audit(db,userId,"account_created","role="+role);
-      return json({ok:true,user:me,csrfToken:auth.csrf,message:role==="merchant"?"Cadastro enviado. A loja aguarda aprovação da UDT FOOD.":"Conta criada."},201,{"set-cookie":cookieHeader(auth.token,604800)});
+      return json({ok:true,user:me,csrfToken:auth.csrf,message:role==="merchant"?"Cadastro enviado. A loja aguarda aprovação da UDT FOOD.":role==="courier"?"Cadastro enviado. O perfil de entregador aguarda aprovação da UDT FOOD.":"Conta criada."},201,{"set-cookie":cookieHeader(auth.token,604800)});
     }catch(error){
       if(String(error.message).includes("UNIQUE constraint failed")) return json({ok:false,error:"Já existe uma conta com este e-mail."},409);
       return json({ok:false,error:error.message||"Não foi possível criar a conta."},400);
@@ -401,6 +413,41 @@ async function handleApi(request,env,url) {
     return json({ok:true});
   }
 
+
+  if(url.pathname==="/api/courier/dashboard"&&method==="GET"){
+    if(!session||session.user.role!=="courier") return json({ok:false,error:"Acesso exclusivo de entregadores."},403);
+    const profile=await db.prepare("SELECT user_id,document,vehicle_type,vehicle_info,status,is_online,approved_at,created_at FROM courier_profiles WHERE user_id=?").bind(session.user.id).first();
+    if(!profile) return json({ok:false,error:"Perfil de entregador não localizado."},404);
+    if(profile.status!=="approved") return json({ok:true,profile,jobs:[]});
+    const result=await db.prepare("SELECT da.id AS assignment_id,da.order_id,da.status AS assignment_status,da.assigned_at,da.accepted_at,da.picked_up_at,da.delivered_at,o.status AS order_status,o.total_cents,o.delivery_fee_cents,o.address,o.notes,o.created_at,COALESCE(oc.customer_name,u.name) AS customer_name,COALESCE(oc.customer_phone,u.phone) AS customer_phone,GROUP_CONCAT(DISTINCT s.name, ' / ') AS store_names FROM delivery_assignments da JOIN orders o ON o.id=da.order_id JOIN users u ON u.id=o.customer_id LEFT JOIN order_contacts oc ON oc.order_id=o.id LEFT JOIN suborders so ON so.order_id=o.id LEFT JOIN stores s ON s.id=so.store_id WHERE da.courier_id=? GROUP BY da.id ORDER BY da.id DESC LIMIT 100").bind(session.user.id).all();
+    return json({ok:true,profile,jobs:result.results||[]});
+  }
+  if(url.pathname==="/api/courier/availability"&&method==="POST"){
+    if(!session||session.user.role!=="courier") return json({ok:false,error:"Acesso exclusivo de entregadores."},403);
+    const profile=await db.prepare("SELECT status FROM courier_profiles WHERE user_id=?").bind(session.user.id).first();
+    if(!profile||profile.status!=="approved") return json({ok:false,error:"Seu cadastro ainda não foi aprovado."},403);
+    const body=await parseBody(request),online=body.isOnline?1:0;
+    await db.prepare("UPDATE courier_profiles SET is_online=? WHERE user_id=? AND status='approved'").bind(online,session.user.id).run();
+    await audit(db,session.user.id,"courier_availability","online="+online);
+    return json({ok:true,isOnline:!!online});
+  }
+  if(url.pathname==="/api/courier/assignments/status"&&method==="POST"){
+    if(!session||session.user.role!=="courier") return json({ok:false,error:"Acesso exclusivo de entregadores."},403);
+    const profile=await db.prepare("SELECT status FROM courier_profiles WHERE user_id=?").bind(session.user.id).first();
+    if(!profile||profile.status!=="approved") return json({ok:false,error:"Seu cadastro não está aprovado."},403);
+    const body=await parseBody(request),id=Number(body.assignmentId),status=String(body.status||"");
+    const transitions={accepted:["assigned","accepted_at","collecting"],picked_up:["accepted","picked_up_at","out_for_delivery"],delivered:["picked_up","delivered_at","delivered"]};
+    if(!Number.isSafeInteger(id)||!transitions[status]) return json({ok:false,error:"Etapa de entrega inválida."},400);
+    const [required,dateColumn,orderStatus]=transitions[status];
+    const result=await db.prepare("UPDATE delivery_assignments SET status=?, "+dateColumn+"=CURRENT_TIMESTAMP WHERE id=? AND courier_id=? AND status=?")
+      .bind(status,id,session.user.id,required).run();
+    if(!result.meta.changes) return json({ok:false,error:"Esta etapa não pode ser aplicada. Confira o status da entrega."},409);
+    const job=await db.prepare("SELECT order_id FROM delivery_assignments WHERE id=? AND courier_id=?").bind(id,session.user.id).first();
+    if(job) await db.prepare("UPDATE orders SET status=? WHERE id=?").bind(orderStatus,job.order_id).run();
+    await audit(db,session.user.id,"courier_job_status","assignment="+id+";status="+status);
+    return json({ok:true,status});
+  }
+
   if(url.pathname==="/api/admin/dashboard"&&method==="GET"){
     if(!session||!canAdmin(session.user,"dashboard")) return json({ok:false,error:"Acesso administrativo não autorizado."},403);
     const r=await db.batch([
@@ -469,6 +516,29 @@ async function handleApi(request,env,url) {
     else await db.prepare("UPDATE users SET status='active' WHERE id=? AND role='courier'").bind(id).run();
     return json({ok:true});
   }
+
+  if(url.pathname==="/api/admin/courier-dispatch"&&method==="GET"){
+    if(!session||!canAdmin(session.user,"couriers")) return json({ok:false,error:"Sem permissão para distribuir entregas."},403);
+    const orders=await db.prepare("SELECT o.id,o.address,o.status,o.delivery_fee_cents,o.created_at,COUNT(so.id) AS store_count FROM orders o LEFT JOIN suborders so ON so.order_id=o.id WHERE o.fulfillment='delivery' AND o.status NOT IN ('delivered','cancelled') AND o.id NOT IN (SELECT order_id FROM delivery_assignments WHERE status!='delivered') GROUP BY o.id ORDER BY o.id DESC LIMIT 100").all();
+    const couriers=await db.prepare("SELECT u.id,u.name,u.phone,cp.vehicle_type,cp.vehicle_info,cp.is_online FROM users u JOIN courier_profiles cp ON cp.user_id=u.id WHERE cp.status='approved' AND cp.is_online=1 AND u.status='active' ORDER BY u.name").all();
+    const active=await db.prepare("SELECT da.id,da.order_id,da.status,u.name AS courier_name,o.address FROM delivery_assignments da JOIN users u ON u.id=da.courier_id JOIN orders o ON o.id=da.order_id WHERE da.status!='delivered' ORDER BY da.id DESC LIMIT 100").all();
+    return json({ok:true,orders:orders.results||[],couriers:couriers.results||[],active:active.results||[]});
+  }
+  if(url.pathname==="/api/admin/courier-dispatch"&&method==="POST"){
+    if(!session||!canAdmin(session.user,"couriers")) return json({ok:false,error:"Sem permissão para distribuir entregas."},403);
+    const body=await parseBody(request),orderId=Number(body.orderId),courierId=Number(body.courierId);
+    if(!Number.isSafeInteger(orderId)||!Number.isSafeInteger(courierId)) return json({ok:false,error:"Selecione um pedido e um entregador válidos."},400);
+    const order=await db.prepare("SELECT id,status,fulfillment FROM orders WHERE id=?").bind(orderId).first();
+    if(!order||order.fulfillment!=="delivery"||["delivered","cancelled"].includes(order.status)) return json({ok:false,error:"Pedido não encontrado ou sem entrega pendente."},404);
+    const courier=await db.prepare("SELECT cp.user_id FROM courier_profiles cp JOIN users u ON u.id=cp.user_id WHERE cp.user_id=? AND cp.status='approved' AND cp.is_online=1 AND u.status='active'").bind(courierId).first();
+    if(!courier) return json({ok:false,error:"O entregador precisa estar aprovado e online."},400);
+    const existing=await db.prepare("SELECT id,status FROM delivery_assignments WHERE order_id=?").bind(orderId).first();
+    if(existing&&existing.status!=="delivered") return json({ok:false,error:"Este pedido já possui uma entrega atribuída."},409);
+    await db.prepare("INSERT INTO delivery_assignments(order_id,courier_id,status,assigned_at,accepted_at,picked_up_at,delivered_at) VALUES(?,?,'assigned',CURRENT_TIMESTAMP,NULL,NULL,NULL) ON CONFLICT(order_id) DO UPDATE SET courier_id=excluded.courier_id,status='assigned',assigned_at=CURRENT_TIMESTAMP,accepted_at=NULL,picked_up_at=NULL,delivered_at=NULL").bind(orderId,courierId).run();
+    await audit(db,session.user.id,"courier_assigned","order="+orderId+";courier="+courierId);
+    return json({ok:true,message:"Entrega atribuída ao entregador."},201);
+  }
+
   if(url.pathname==="/api/admin/staff"&&method==="GET"){
     if(!session||session.user.role!=="admin") return json({ok:false,error:"Somente o administrador principal pode gerenciar a equipe."},403);
     const result=await db.prepare("SELECT id,name,email,status,permissions FROM users WHERE role='staff' ORDER BY id DESC").all();
@@ -514,6 +584,7 @@ export default {
     if(path==="/painel-loja") return env.ASSETS.fetch(new Request(new URL("/painel-loja.html",url),request));
     if(path==="/administracao") return env.ASSETS.fetch(new Request(new URL("/administracao.html",url),request));
     if(path==="/minha-conta") return env.ASSETS.fetch(new Request(new URL("/minha-conta.html",url),request));
+    if(path==="/painel-entregador") return env.ASSETS.fetch(new Request(new URL("/painel-entregador.html",url),request));
     if(path==="/demo-setup"&&request.method==="GET") return htmlResponse("<!doctype html><html lang='pt-BR'><meta charset='utf-8'><title>UDT FOOD Demo</title><body style='font:16px system-ui;padding:40px'><h1>Preparar catálogo UDT FOOD</h1><button id='seed'>Cadastrar lojas e produtos de teste</button><pre id='out'></pre><script>document.getElementById('seed').onclick=async()=>{const b=document.getElementById('seed'),o=document.getElementById('out');b.disabled=true;try{const r=await fetch('/api/demo/seed',{method:'POST'});const d=await r.json();o.textContent=JSON.stringify(d,null,2);b.textContent='Concluído';}catch(e){o.textContent=e.message;b.disabled=false;}}</script></body></html>");
     if(path.startsWith("/api/")&&!env.DB) return json({ok:false,error:"Banco de dados ainda não configurado."},503);
     if(path.startsWith("/api/")){
