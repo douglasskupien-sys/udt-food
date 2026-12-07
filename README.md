@@ -1,36 +1,44 @@
 # UDT FOOD
 
-Plataforma de delivery em desenvolvimento na Cloudflare Workers + D1.
+Plataforma de delivery em desenvolvimento com Cloudflare Workers, D1 e páginas estáticas servidas pelo Worker.
 
-## Funcionalidades demonstrativas implementadas
+## Ambientes e páginas
 
-- Vitrine com filtros por categoria, pesquisa, seis lojas fictícias e cardápios consultados do D1.
-- Carrinho de compra de uma loja por vez.
-- Ajuste de quantidades, subtotal, taxa demonstrativa de entrega e validação do pedido mínimo.
-- Checkout de teste com nome, telefone, endereço, observações e forma de pagamento apenas simulada.
-- Registro de pedidos no D1 com validação de produtos e preços feita no servidor.
+- `/` — vitrine, categorias, busca, lojas, cardápios e carrinho.
+- `/entrar` — login e cadastro de clientes, comerciantes e entregadores.
+- `/minha-conta` — histórico de pedidos do cliente autenticado.
+- `/painel-loja` — visão geral da loja, produtos, pedidos e dados do estabelecimento.
+- `/painel-entregador` — disponibilidade, entregas atribuídas e atualização das etapas.
+- `/administracao` — indicadores, aprovação de lojas, clientes, pedidos, entregadores, equipe e registros de atividade.
 
-## Rotas da API
+## Publicação
 
-- `GET /api/health`: verifica o Worker.
-- `GET /api/db/health`: verifica o banco e as tabelas esperadas.
-- `GET /api/stores`: lista estabelecimentos aprovados.
-- `GET /api/stores?category=lanches`: filtra por categoria.
-- `GET /api/stores/:id/products`: consulta cardápio.
-- `POST /api/demo/seed`: prepara dados fictícios de teste.
-- `POST /api/orders`: cria um pedido demonstrativo sem pagamento real.
+O deploy de produção é feito pelo workflow `.github/workflows/deploy.yml` na branch `main`, usando a ação oficial `cloudflare/wrangler-action`.
 
-## Dados de demonstração
+Segredos obrigatórios do repositório GitHub:
+- `CLOUDFLARE_API_TOKEN` — token de API com permissão de edição do Worker existente.
+- `CLOUDFLARE_ACCOUNT_ID` — identificador da conta Cloudflare.
 
-Os dados do catálogo podem ser preparados pela página temporária `/demo-setup`. Ela cria seis lojas, dezoito produtos, proprietários fictícios, conta técnica de cliente demonstrativo e a tabela de contato dos pedidos.
+Segredos necessários para criar o administrador principal automaticamente:
+- `UDT_ADMIN_EMAIL` — e-mail do administrador.
+- `UDT_ADMIN_PASSWORD` — senha do administrador, com pelo menos 12 caracteres.
 
-## Limitações conhecidas
+Os segredos ficam nas configurações do GitHub Actions e são enviados ao Worker pelo Wrangler; nunca devem ser gravados neste repositório.
 
-- Não há autenticação real nem contas de cliente/comerciante funcionais.
-- O checkout é apenas demonstrativo. PIX, dinheiro e qualquer outra opção são rótulos de simulação; não há cobrança ou transação.
-- O carrinho permite produtos de um único estabelecimento por pedido.
-- A taxa de entrega demonstrativa está definida em R$ 6,00.
-- Os nomes, lojas, preços, endereços e produtos são fictícios.
-- Antes de produção, implementar autenticação, proteção contra abuso, privacidade/consentimento, regras de frete, pagamentos reais, notificações, operação de entregadores, painel administrativo e revisão de segurança.
+## Regras demonstrativas atualmente implementadas
 
-Código-fonte e histórico ficam no GitHub. A Cloudflare implanta a partir da branch conectada.
+- Taxa de entrega demonstrativa: R$ 6,00.
+- Retirada no local ainda não faz parte do checkout atual.
+- O checkout aceita somente produtos de uma loja por pedido.
+- Os métodos PIX e dinheiro são apenas opções de demonstração: não existe cobrança real.
+- Lojas, produtos, nomes, preços e endereços de teste são fictícios.
+- O cadastro de loja e de entregador aguarda aprovação administrativa.
+- A atribuição de entregas é manual pelo painel administrativo; a distribuição automática ainda não foi implementada.
+
+## Antes de abrir ao público
+
+Este código representa uma versão funcional para testes internos, não uma operação de delivery pronta para receber pedidos reais. Antes de apontar o domínio oficial, ainda é necessário substituir os dados fictícios por lojas reais e concluir pagamentos, despacho automático, rastreamento/GPS com consentimento, notificações, repasses e conciliação, regras completas de retirada/entrega, privacidade, suporte e testes de segurança.
+
+## Banco de dados
+
+O Worker usa a binding D1 `DB` para o banco `udt-food-db`. As tabelas de autenticação e contato de pedidos são verificadas/criadas pelo próprio Worker quando necessário.
