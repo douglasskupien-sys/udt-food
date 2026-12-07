@@ -38,7 +38,7 @@ footer{background:#191614;color:#aaa;text-align:center;padding:27px 15px;font-si
 <header class="top">
   <a class="brand" href="#" aria-label="UDT FOOD início">UDT <b>FOOD</b></a>
   <nav class="nav" aria-label="Navegação principal">
-    <a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="#parceiro">Seja parceiro</a><a href="/entrar?perfil=entregador">Seja entregador</a>
+    <a href="#categorias">Categorias</a><a href="#lojas">Estabelecimentos</a><a href="/entrar?perfil=merchant">Seja parceiro</a><a href="/entrar?perfil=entregador">Seja entregador</a>
     <button class="cart-open" type="button" id="openCart">🛒 Carrinho <b id="cartCount">0</b></button>
     <a class="nav-login" href="/entrar" id="loginPreview">Entrar</a>
   </nav>
@@ -442,7 +442,7 @@ document.getElementById("searchForm").addEventListener("submit", (event) => {
   document.getElementById("lojas").scrollIntoView({ behavior: "smooth" });
 });
 document.getElementById("partnerPreview").addEventListener("click", () => {
-  showToast("O cadastro de estabelecimentos será habilitado na próxima etapa.");
+  location.href="/entrar?perfil=merchant";
 });
 updateCartCount();
 loadCatalog();
