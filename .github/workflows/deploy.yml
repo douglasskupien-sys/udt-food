@@ -39,12 +39,15 @@ jobs:
           wranglerVersion: "4.170.0"
 
       - name: Configure the main administrator
-        if: ${{ secrets.UDT_ADMIN_EMAIL != '' && secrets.UDT_ADMIN_PASSWORD != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           UDT_ADMIN_EMAIL: ${{ secrets.UDT_ADMIN_EMAIL }}
           UDT_ADMIN_PASSWORD: ${{ secrets.UDT_ADMIN_PASSWORD }}
         run: |
-          printf '%s' "$UDT_ADMIN_EMAIL" | npx wrangler secret put UDT_ADMIN_EMAIL
-          printf '%s' "$UDT_ADMIN_PASSWORD" | npx wrangler secret put UDT_ADMIN_PASSWORD
+          if [ -n "$UDT_ADMIN_EMAIL" ] && [ -n "$UDT_ADMIN_PASSWORD" ]; then
+            printf '%s' "$UDT_ADMIN_EMAIL" | npx wrangler secret put UDT_ADMIN_EMAIL
+            printf '%s' "$UDT_ADMIN_PASSWORD" | npx wrangler secret put UDT_ADMIN_PASSWORD
+          else
+            echo "Admin secrets not provided; the Worker was deployed, but the admin account still needs configuration."
+          fi
